@@ -1,0 +1,14 @@
+-- Kör i Supabase: SQL Editor -> New query -> klistra in -> Run.
+create table if not exists public.waitlist (
+  id bigint generated always as identity primary key,
+  email text not null unique,
+  kedja text,
+  profil text,
+  manadsbudget integer,
+  samtycke_at timestamptz not null default now(),
+  created_at timestamptz not null default now()
+);
+
+-- Ingen får läsa eller skriva via den publika nyckeln.
+-- Bara servern (service_role) kan lägga till rader.
+alter table public.waitlist enable row level security;

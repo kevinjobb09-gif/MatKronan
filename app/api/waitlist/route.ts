@@ -1,0 +1,42 @@
+import { NextResponse } from "next/server";
+import { kontrollera } from "@/lib/waitlist";
+import { supabaseServer } from "@/lib/supabase";
+
+export async function POST(req: Request) {
+  // Ta bara emot anrop från vår egen sida.
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  if (origin && host && new URL(origin).host !== host) {
+    return NextResponse.json({ fel: "Otillåten förfrågan." }, { status: 403 });
+  }
+
+  let body: unknown;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ fel: "Ogiltig förfrågan." }, { status: 400 });
+  }
+
+  // Fälla för spambottar: ett dolt fält som människor lämnar tomt.
+  if (body && typeof body === "object" && (body as Record<string, unknown>).webbplats) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const r = kontrollera(body);
+  if (!r.ok) return NextResponse.json({ fel: r.fel }, { status: 400 });
+
+  const db = supabaseServer();
+  if (!db) {
+    console.error("waitlist: SUPABASE_URL/SUPABASE_SERVICE_ROLE_KEY saknas");
+    return NextResponse.json({ fel: "Väntelistan är inte igång än. Försök igen senare." }, { status: 503 });
+  }
+
+  const { error } = await db.from("waitlist").insert(r.rad);
+  // 23505 = mejladressen finns redan. Svara ändå "ok" så att ingen kan
+  // ta reda på vilka adresser som står på listan.
+  if (error && error.code !== "23505") {
+    console.error("waitlist insert:", error.message);
+    return NextResponse.json({ fel: "Något gick fel. Försök igen om en stund." }, { status: 500 });
+  }
+  return NextResponse.json({ ok: true });
+}

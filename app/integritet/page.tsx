@@ -1,0 +1,54 @@
+import type { Metadata } from "next";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = { title: "Integritet – MatKronan" };
+
+export default function Integritet() {
+  const kontakt = site.kontakt;
+  return (
+    <main className="wrap text-sida">
+      <p><a href="/">← Tillbaka</a></p>
+      <h1>Så hanterar vi dina uppgifter</h1>
+
+      <h2>Vad vi sparar</h2>
+      <p>
+        När du skriver upp dig på väntelistan sparar vi din mejladress och, om du fyller i
+        dem, vilken butik du handlar mest i, om du är student eller bor själv, och din
+        ungefärliga matbudget. Vi sparar också när du gav ditt samtycke.
+      </p>
+
+      <h2>Varför</h2>
+      <p>
+        Mejladressen använder vi bara för att berätta när MatKronan öppnar. De andra svaren
+        använder vi för att förstå vad användarna behöver. Vi skickar ingen reklam för
+        andra företag och säljer aldrig dina uppgifter.
+      </p>
+
+      <h2>Laglig grund</h2>
+      <p>
+        Ditt samtycke (artikel 6.1 a i dataskyddsförordningen, GDPR). Du kan ta tillbaka
+        det när som helst.
+      </p>
+
+      <h2>Hur länge</h2>
+      <p>
+        Tills MatKronan har öppnat och vi har mejlat dig, eller tills du ber oss radera dem.
+        Öppnar tjänsten inte inom 12 månader raderar vi listan.
+      </p>
+
+      <h2>Var uppgifterna finns</h2>
+      <p>
+        I en databas hos Supabase på servrar inom EU. Bara MatKronan kommer åt dem.
+      </p>
+
+      <h2>Dina rättigheter</h2>
+      <p>
+        Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller
+        raderade, och att ta tillbaka ditt samtycke. Mejla{" "}
+        {kontakt ? <a href={`mailto:${kontakt}`}>{kontakt}</a> : <strong>[kontaktadress saknas]</strong>}{" "}
+        så fixar vi det. Tycker du att vi hanterar dina uppgifter fel kan du klaga hos
+        Integritetsskyddsmyndigheten (imy.se).
+      </p>
+    </main>
+  );
+}
