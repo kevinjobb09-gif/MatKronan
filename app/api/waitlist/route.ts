@@ -35,8 +35,13 @@ export async function POST(req: Request) {
   // 23505 = mejladressen finns redan. Svara ändå "ok" så att ingen kan
   // ta reda på vilka adresser som står på listan.
   if (error && error.code !== "23505") {
-    console.error("waitlist insert:", error.message);
-    return NextResponse.json({ fel: "Något gick fel. Försök igen om en stund." }, { status: 500 });
+    console.error("waitlist insert:", error.code, error.message);
+    // Felkoden (t.ex. 42501) avslöjar inget hemligt men gör felet lätt att hitta.
+    const kod = String(error.code || "okänd").replace(/[^A-Za-z0-9]/g, "").slice(0, 12);
+    return NextResponse.json(
+      { fel: `Något gick fel. Försök igen om en stund. (kod ${kod})` },
+      { status: 500 },
+    );
   }
   return NextResponse.json({ ok: true });
 }
