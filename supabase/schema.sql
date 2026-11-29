@@ -12,3 +12,8 @@ create table if not exists public.waitlist (
 -- Ingen får läsa eller skriva via den publika nyckeln.
 -- Bara servern (service_role) kan lägga till rader.
 alter table public.waitlist enable row level security;
+
+-- Ge servern (service_role) rätt att lägga till rader. Nya Supabase-projekt
+-- ger inte alltid den här rättigheten automatiskt.
+grant usage on schema public to service_role;
+grant select, insert on public.waitlist to service_role;
