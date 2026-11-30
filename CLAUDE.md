@@ -15,3 +15,15 @@ numrerade steg). Bakgrund och beslut: IDEER.md i repot JARVIS
 - Inga påhittade siffror, omdömen eller löften (marknadsföringslagen).
 - Fri handling: Kevin väljer själv; förslag = 15 % av budgeten, avrundat till
   50 kr, 100–800 kr. Basvaror vecka 1 (vecka 1 = 1/3 av matbudgeten) eller jämnt.
+
+## Läge (30 nov 2026)
+- Sajten är uppe på Netlify, väntelistan sparar i Supabase (projekt `matkronan`, EU).
+  Medborgarhjälpens Supabase-projekt pausades för att få plats (gratisgränsen 2 projekt).
+- Domänen matkronan.se köpt hos Strato ("Endast domännamn"), ska pekas mot Netlify.
+- Ikon: nr 2 (M med gul krona) i app/icon.png, favicon.ico, apple-icon.png, opengraph-image.png.
+- Prislista: Google Sheets "MatKronan – prislista basvaror" (56 basvaror x 5 kedjor,
+  delvis från Open Prices/ODbL – källan måste anges om priserna visas).
+- 30 nov skickade Kevin mejl från kevinjobb09@gmail.com till Lidl, ICA (press@ica.se),
+  Coop, Willys och Hemköp och frågade om standardpriser / lov att använda webbpriser.
+  Inga svar än. Utan skriftligt ja: ingen automatisk prishämtning.
+- Saknas: NEXT_PUBLIC_CONTACT_EMAIL (integritetssidan visar "[kontaktadress saknas]").
