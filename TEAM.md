@@ -8,7 +8,7 @@ GROWTH.md innan du börjar en uppgift.
 |---|---|---|
 | **Matkronan** (huvudchatten, projektledare) | session_017QA18XH6T9HHhKX4q16x44 | Helheten, priser och kedjornas svar, databas/Supabase, budgetmotorn, ny funktionalitet (fas B), domän/Netlify. |
 | **MatKronan – Marknadsföring & growth** | session_017QA18WzLQ5YRv6KXvcMj8g | TikTok/Instagram, videor, bio, hooks, tillväxtplan, delning. Ändrar inte koden. |
-| **MatKronan – Statistik & hemsida** | (se huvudchatten / session-listan) | Samlar statistik, analyserar, drar slutsatser och förbättrar hemsidan (texter, layout, flöden, konvertering) utifrån datan. |
+| **MatKronan – Statistik & hemsida** | session_017QA18W8ynGHakvGhSXrnr6 | Samlar statistik, analyserar, drar slutsatser och förbättrar hemsidan (texter, layout, flöden, konvertering) utifrån datan. |
 
 ## Så håller ni varandra uppdaterade
 - **Läs de andra:** i början av varje ny uppgift, läs de andra chattarnas
