@@ -60,13 +60,17 @@ export default function Hem() {
       <header className="hero">
         <div className="wrap">
           <p className="logo">Mat<span>Kronan</span></p>
+          <p className="status">Under uppbyggnad · Väntelistan är öppen</p>
           <h1>Matbudgeten som börjar med dina pengar.</h1>
           <p className="ingress">
             Skriv in vad du har att handla mat för i månaden. MatKronan gör veckans
             inköpslista och recept för varje dag, och sparar en pott till fri handling.
             För dig som precis flyttat hemifrån eller bor själv.
           </p>
-          <a href="#vantelista" className="knapp">Skriv upp dig på väntelistan</a>
+          <div className="knappar">
+            <a href="#vantelista" className="knapp">Skriv upp dig på väntelistan</a>
+            <a href="#kalkylator" className="knapp knapp-ljus">Testa kalkylatorn</a>
+          </div>
         </div>
       </header>
 
@@ -85,7 +89,7 @@ export default function Hem() {
         </ol>
       </section>
 
-      <section className="wrap sektion">
+      <section id="kalkylator" className="wrap sektion">
         <h2>Testa: hur blir din månad?</h2>
         <p className="under">Så delar MatKronan upp budgeten. Ändra beloppen och se.</p>
         <Kalkylator />
