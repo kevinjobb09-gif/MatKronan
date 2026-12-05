@@ -13,8 +13,8 @@ export default function Integritet() {
       <h2>Vad vi sparar</h2>
       <p>
         När du skriver upp dig på väntelistan sparar vi din mejladress och, om du fyller i
-        dem, vilken butik du handlar mest i, om du är student eller bor själv, och din
-        ungefärliga matbudget. Vi sparar också när du gav ditt samtycke.
+        dem, vilken butik du handlar mest i, om du är student eller bor själv, hur du vill äta
+        (t.ex. vegan) och din ungefärliga matbudget. Vi sparar också när du gav ditt samtycke.
       </p>
 
       <h2>Varför</h2>

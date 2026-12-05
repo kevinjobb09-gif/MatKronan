@@ -19,11 +19,15 @@ numrerade steg). Bakgrund och beslut: IDEER.md i repot JARVIS
 ## Läge (30 nov 2026)
 - Sajten är uppe på Netlify, väntelistan sparar i Supabase (projekt `matkronan`, EU).
   Medborgarhjälpens Supabase-projekt pausades för att få plats (gratisgränsen 2 projekt).
-- Domänen matkronan.se köpt hos Strato ("Endast domännamn"), ska pekas mot Netlify.
+- Domänen matkronan.se köpt hos Strato ("Endast domännamn"), live via Netlify DNS (nsone-namnservrar;
+  DNS-poster ändras i Netlify, inte Strato). http/www skickas till https://matkronan.se.
 - Ikon: nr 2 (M med gul krona) i app/icon.png, favicon.ico, apple-icon.png, opengraph-image.png.
 - Prislista: Google Sheets "MatKronan – prislista basvaror" (56 basvaror x 5 kedjor,
   delvis från Open Prices/ODbL – källan måste anges om priserna visas).
 - 30 nov skickade Kevin mejl från kevinjobb09@gmail.com till Lidl, ICA (press@ica.se),
   Coop, Willys och Hemköp och frågade om standardpriser / lov att använda webbpriser.
   Inga svar än. Utan skriftligt ja: ingen automatisk prishämtning.
-- Saknas: NEXT_PUBLIC_CONTACT_EMAIL (integritetssidan visar "[kontaktadress saknas]").
+- Kontaktadress: hej.matkronan@gmail.com (NEXT_PUBLIC_CONTACT_EMAIL i Netlify). Mejlen till kedjorna
+  gick från kevinjobb09@gmail.com, så deras svar kommer dit.
+- Priser om kedjorna säger nej: egen prisdatabas från kvitton/butiksbesök, Open Prices (ODbL)
+  och användarrapporter; visa alltid källa + datum, aldrig hämtat från kedjornas sajter.

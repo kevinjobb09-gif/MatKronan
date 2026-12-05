@@ -32,4 +32,8 @@ test("formuläret", () => {
   assert.ok(r.ok && r.rad.email === "a@b.se" && r.rad.kedja === "Lidl" && r.rad.manadsbudget === 2500);
   assert.equal(kontrollera({ email: "x", samtycke: true }).ok, false);
   assert.equal(kontrollera({ email: "a@b.se", samtycke: true, kedja: "Fejk" }).ok && true, true);
+  const k = kontrollera({ email: "a@b.se", samtycke: true, kost: "Vegan" });
+  assert.ok(k.ok && k.rad.kost === "Vegan");
+  const f = kontrollera({ email: "a@b.se", samtycke: true, kost: "Pizza" });
+  assert.ok(f.ok && f.rad.kost === null);
 });

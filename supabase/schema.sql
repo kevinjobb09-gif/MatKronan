@@ -17,3 +17,6 @@ alter table public.waitlist enable row level security;
 -- ger inte alltid den här rättigheten automatiskt.
 grant usage on schema public to service_role;
 grant select, insert on public.waitlist to service_role;
+
+-- 5 dec 2026: matvalet från testet (Vardaglig / Vegan / Proteinmaxxare).
+alter table public.waitlist add column if not exists kost text;
