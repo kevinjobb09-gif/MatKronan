@@ -21,6 +21,8 @@ Status 5 dec 2026: FÖRSLAG, väntar på Kevins val. Inget är byggt än.
 | Skriver upp sig | `anmalan` / `visning` | Under 2 %: problem. 5 % eller mer: bra |
 | Bästa kanalen | `anmalan` per källa | Gör mer av den som ger flest anmälningar |
 
+| Söktrafik (när Search Console är kopplat) | Klick och visningar i Google Search Console, plus vilka sökord som ger klick | Följ trenden vecka för vecka |
+
 Tumreglerna är våra egna startgränser, inte branschfakta. Under ca 100 besök
 från en källa: dra inga slutsatser om den källan.
 
