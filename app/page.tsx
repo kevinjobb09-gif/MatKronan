@@ -1,13 +1,6 @@
-import Exempelvecka from "@/components/Exempelvecka";
-import Kalkylator from "@/components/Kalkylator";
+import Testa from "@/components/Testa";
+import { ValProvider } from "@/components/Val";
 import Vantelista from "@/components/Vantelista";
-
-const steg = [
-  { t: "Skriv in din budget", d: "Hur mycket har du att handla mat för den här månaden?" },
-  { t: "Välj din butik", d: "Den du handlar mest i: Lidl, Willys, ICA, Coop eller Hemköp." },
-  { t: "Välj hur du vill äta", d: "Vegan, mycket protein eller vanlig varierad mat." },
-  { t: "Få veckans plan", d: "Inköpslista och recept för varje dag, inom budgeten." },
-];
 
 const funktioner = [
   {
@@ -57,6 +50,7 @@ const fragor = [
 
 export default function Hem() {
   return (
+    <ValProvider>
     <main>
       <header className="hero">
         <div className="wrap">
@@ -70,34 +64,15 @@ export default function Hem() {
           </p>
           <div className="knappar">
             <a href="#vantelista" className="knapp">Skriv upp dig på väntelistan</a>
-            <a href="#kalkylator" className="knapp knapp-ljus">Testa och se en exempelvecka</a>
+            <a href="#testa" className="knapp knapp-ljus">Testa MatKronan</a>
           </div>
         </div>
       </header>
 
-      <section className="wrap sektion">
-        <h2>Så funkar det</h2>
-        <ol className="steg">
-          {steg.map((s, i) => (
-            <li key={s.t}>
-              <span className="nr">{i + 1}</span>
-              <div>
-                <strong>{s.t}</strong>
-                <p>{s.d}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section id="kalkylator" className="wrap sektion">
-        <h2>Testa: hur blir din månad?</h2>
-        <p className="under">Så delar MatKronan upp budgeten. Ändra beloppen och se.</p>
-        <Kalkylator />
-
-        <h2 className="mellanrubrik">Så kan en vecka se ut</h2>
-        <p className="under">Välj hur du vill äta och se en exempelvecka: inköpslista och recept.</p>
-        <Exempelvecka />
+      <section id="testa" className="wrap sektion">
+        <h2>Testa MatKronan</h2>
+        <p className="under">Tre snabba val, så ser du hur din månad delas upp och hur en vecka kan se ut.</p>
+        <Testa />
       </section>
 
       <section className="wrap sektion">
@@ -115,7 +90,7 @@ export default function Hem() {
       <section id="vantelista" className="wrap sektion">
         <h2>Bli först att testa</h2>
         <p className="under">
-          Lämna din mejladress så hör vi av oss när MatKronan öppnar. Svaren om butik och
+          Lämna din mejladress så hör vi av oss när MatKronan öppnar. Svaren om butik, mat och
           budget hjälper oss att bygga rätt sak först.
         </p>
         <Vantelista />
@@ -140,5 +115,6 @@ export default function Hem() {
         </div>
       </footer>
     </main>
+    </ValProvider>
   );
 }

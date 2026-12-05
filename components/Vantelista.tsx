@@ -1,11 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { KEDJOR, PROFILER } from "@/lib/waitlist";
+import { PROFILER, type Kost } from "@/lib/waitlist";
+import { BUTIKSKORT, KOSTKORT } from "./Testa";
+import { useVal } from "./Val";
+import Valkort from "./Valkort";
 
 type Status = "redo" | "skickar" | "klar" | "fel";
 
+const JAG_AR = [
+  { varde: "Student", ikon: "🎓", titel: "Student" },
+  { varde: "Bor själv", ikon: "🏠", titel: "Bor själv" },
+  { varde: "Annat", ikon: "🙂", titel: "Annat" },
+] as const satisfies readonly { varde: (typeof PROFILER)[number]; ikon: string; titel: string }[];
+
 export default function Vantelista() {
+  const { budget, budgetAndrad, kost, setKost, kedja, setKedja } = useVal();
+  const [profil, setProfil] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>("redo");
   const [fel, setFel] = useState("");
 
@@ -20,9 +31,10 @@ export default function Vantelista() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           email: f.get("email"),
-          kedja: f.get("kedja") || null,
-          profil: f.get("profil") || null,
-          manadsbudget: f.get("manadsbudget") || null,
+          kedja,
+          profil,
+          kost,
+          manadsbudget: budgetAndrad ? budget : null,
           samtycke: f.get("samtycke") === "on",
           webbplats: f.get("webbplats") || "",
         }),
@@ -56,34 +68,33 @@ export default function Vantelista() {
         <input type="email" name="email" required autoComplete="email" placeholder="namn@exempel.se" />
       </label>
 
-      <div className="tva">
-        <label className="falt">
-          <span>Butik du handlar mest i <small>(valfritt)</small></span>
-          <select name="kedja" defaultValue="">
-            <option value="">Välj</option>
-            {KEDJOR.map((k) => (
-              <option key={k} value={k}>{k}</option>
-            ))}
-          </select>
-        </label>
-        <label className="falt">
-          <span>Jag är <small>(valfritt)</small></span>
-          <select name="profil" defaultValue="">
-            <option value="">Välj</option>
-            {PROFILER.map((p) => (
-              <option key={p} value={p}>{p}</option>
-            ))}
-          </select>
-        </label>
-      </div>
-
-      <label className="falt">
-        <span>Ungefärlig matbudget per månad <small>(valfritt)</small></span>
-        <div className="kr-input">
-          <input type="number" name="manadsbudget" inputMode="numeric" min={0} max={100000} step={100} placeholder="t.ex. 2500" />
-          <span>kr</span>
-        </div>
-      </label>
+      <Valkort
+        namn="profil"
+        rubrik={<>Jag är <small>(valfritt)</small></>}
+        alternativ={JAG_AR}
+        valt={profil}
+        onVal={setProfil}
+        kompakt
+      />
+      <Valkort
+        namn="kost-lista"
+        rubrik={<>Hur vill du äta? <small>(valfritt)</small></>}
+        alternativ={KOSTKORT}
+        valt={kost}
+        onVal={(v) => setKost(v as Kost)}
+        kompakt
+      />
+      <Valkort
+        namn="kedja-lista"
+        rubrik={<>Butik du handlar mest i <small>(valfritt)</small></>}
+        alternativ={BUTIKSKORT}
+        valt={kedja}
+        onVal={setKedja}
+        kompakt
+      />
+      {budgetAndrad && (
+        <p className="liten">Vi sparar också din budget från testet: {budget.toLocaleString("sv-SE")} kr i månaden.</p>
+      )}
 
       {/* Dolt fält för att stoppa spambottar */}
       <input type="text" name="webbplats" tabIndex={-1} autoComplete="off" className="dold" aria-hidden="true" />

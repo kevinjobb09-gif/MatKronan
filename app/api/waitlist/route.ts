@@ -31,7 +31,13 @@ export async function POST(req: Request) {
     return NextResponse.json({ fel: "Väntelistan är inte igång än. Försök igen senare." }, { status: 503 });
   }
 
-  const { error } = await db.from("waitlist").insert(r.rad);
+  let { error } = await db.from("waitlist").insert(r.rad);
+  // PGRST204 = kolumnen finns inte. Om kolumnen "kost" inte lagts till i
+  // Supabase än sparar vi raden utan matvalet hellre än att visa ett fel.
+  if (error?.code === "PGRST204") {
+    const { kost: _kost, ...utanKost } = r.rad;
+    ({ error } = await db.from("waitlist").insert(utanKost));
+  }
   // 23505 = mejladressen finns redan. Svara ändå "ok" så att ingen kan
   // ta reda på vilka adresser som står på listan.
   if (error && error.code !== "23505") {

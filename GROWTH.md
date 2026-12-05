@@ -18,7 +18,7 @@ session_017QA18XH6T9HHhKX4q16x44). Läs den sessionens senaste händelser med
   (+3 %, minst 1 kr). Inga avtal med kedjorna (mejl skickade 30 nov, inga svar).
 
 ## Läge (5 dec 2026)
-- Fas A: landningssida med väntelista + budgetkalkylator. Själva tjänsten finns
+- Fas A: landningssida med väntelista + "Testa MatKronan" (budget → matval → butik → veckobudget + exempelvecka med inköpslista och recept, utan priser). Valen följer med till väntelistan. Själva tjänsten finns
   INTE än. Allt marknadsföringsmaterial ska säga "under uppbyggnad / skriv upp
   dig", aldrig visa appen som om den fanns.
 - Väntelistan sparar i Supabase (kedja, profil, månadsbudget, samtycke).

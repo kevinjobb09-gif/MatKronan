@@ -137,9 +137,6 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .lank { background: none; border: 0; color: var(--gron); text-decoration: underline; cursor: pointer; font: inherit; padding: 0; }
 @media (prefers-color-scheme: dark) { .lank { color: #86efac; } }
 
-.val { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
-.val legend { font-weight: 600; margin-bottom: 6px; padding: 0; }
-.val label { display: flex; gap: 6px; align-items: center; }
 
 .veckor { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
 .vecka {
@@ -186,13 +183,6 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .text-sida p { color: var(--text-svag); }
 
 /* Exempelvecka */
-.mellanrubrik { margin-top: 48px; }
-.flikar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-.flik {
-  font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; cursor: pointer;
-  background: var(--yta); color: var(--text); border: 1px solid var(--kant);
-}
-.flik.vald { background: var(--gron); color: #fff; border-color: var(--gron); }
 .exempel-grid { display: grid; gap: 16px; }
 @media (min-width: 720px) { .exempel-grid { grid-template-columns: 1fr 1fr; } }
 .exempel h3 { margin: 0 0 12px; font-size: 1.1rem; }
@@ -204,3 +194,72 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .recept summary { cursor: pointer; font-weight: 600; }
 .recept p { margin: 8px 0 0; }
 .liten { font-size: 0.875rem; color: var(--text-svag); }
+
+/* Testet i steg */
+.testa { display: grid; gap: 16px; max-width: 760px; }
+.testa > .knapp { justify-self: start; }
+.steg-kort, .resultat {
+  background: var(--yta); border: 1px solid var(--kant); border-radius: var(--radie);
+  padding: 20px; display: grid; gap: 14px;
+}
+.resultat h3 { margin: 0; font-size: 1.15rem; }
+.steg-rubrik { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 1.1rem; }
+.steg-rubrik .nr {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--gron); color: #fff;
+  display: grid; place-items: center; font-size: 0.95rem; flex: none;
+}
+.kr-input.stor input { font-size: 1.5rem; font-weight: 700; max-width: 220px; }
+.kr-input.stor span { font-size: 1.25rem; }
+.snabbval { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font: inherit; font-size: 0.9rem; font-weight: 600; padding: 6px 14px; border-radius: 999px;
+  cursor: pointer; background: var(--bakgrund); color: var(--text); border: 1px solid var(--kant);
+}
+.chip.vald { background: var(--gron); border-color: var(--gron); color: #fff; }
+.tips { margin: 0; padding: 14px 16px; border-radius: var(--radie); background: var(--gron-ljus); }
+.finjustera { border-top: 1px solid var(--kant); padding-top: 12px; }
+.finjustera summary { cursor: pointer; font-weight: 600; color: var(--text-svag); }
+.finjustera[open] { display: grid; gap: 16px; }
+.finjustera[open] summary { margin-bottom: 4px; }
+
+/* Valkort */
+.valkort-grupp { border: 0; padding: 0; margin: 0; min-width: 0; }
+.valkort-grupp legend { padding: 0; margin-bottom: 12px; font-weight: 600; }
+.valkort-grupp legend small { font-weight: 400; color: var(--text-svag); }
+.valkort-rad { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); }
+.valkort-rad.kompakt { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.valkort {
+  position: relative; display: grid; gap: 4px; justify-items: center; text-align: center;
+  padding: 16px 12px; border: 2px solid var(--kant); border-radius: var(--radie);
+  background: var(--bakgrund); cursor: pointer; transition: border-color 0.15s, background 0.15s, transform 0.1s;
+}
+.valkort-rad.kompakt .valkort { padding: 10px 8px; gap: 2px; }
+.valkort-rad.kompakt .valkort-titel { font-size: 0.9rem; }
+.valkort:hover { border-color: var(--gron); }
+.valkort:active { transform: scale(0.98); }
+.valkort input { position: absolute; opacity: 0; pointer-events: none; }
+.valkort:has(input:focus-visible) { outline: 3px solid var(--gul); outline-offset: 2px; }
+.valkort.vald { border-color: var(--gron); background: var(--gron-ljus); }
+.valkort.vald::after {
+  content: "✓"; position: absolute; top: 6px; right: 8px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--gron); color: #fff; font-size: 0.75rem; display: grid; place-items: center;
+}
+.valkort-rad.kompakt .valkort.vald::after { display: none; }
+.valkort-ikon { font-size: 1.75rem; line-height: 1; }
+.valkort-rad.kompakt .valkort-ikon { font-size: 1.1rem; }
+.valkort-titel { font-weight: 700; }
+.valkort-text { font-size: 0.85rem; color: var(--text-svag); }
+.valkort-rad.kompakt .valkort-text { display: none; }
+.valkort-rad.kompakt .valkort-titel { overflow-wrap: anywhere; }
+.form { max-width: 640px; }
+
+/* Smal skärm: stora valkort blir liggande rader med ikonen till vänster */
+@media (max-width: 559px) {
+  .valkort-rad:not(.kompakt) { grid-template-columns: 1fr; }
+  .valkort-rad:not(.kompakt) .valkort {
+    grid-template-columns: auto 1fr; justify-items: start; text-align: left;
+    column-gap: 14px; row-gap: 0; padding: 14px 44px 14px 16px;
+  }
+  .valkort-rad:not(.kompakt) .valkort-ikon { grid-row: span 2; align-self: center; }
+  .valkort-rad:not(.kompakt) .valkort.vald::after { top: 50%; right: 14px; transform: translateY(-50%); }
+}

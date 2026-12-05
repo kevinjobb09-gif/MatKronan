@@ -1,28 +1,11 @@
-"use client";
-
-import { useState } from "react";
 import { BASVAROR, EXEMPEL } from "@/lib/exempel";
+import type { Kost } from "@/lib/waitlist";
 
-export default function Exempelvecka() {
-  const [valt, setValt] = useState(0);
-  const vecka = EXEMPEL[valt];
+export default function Exempelvecka({ kost, kedja }: { kost: Kost; kedja: string | null }) {
+  const vecka = EXEMPEL.find((e) => e.profil === kost) ?? EXEMPEL[0];
 
   return (
     <div className="exempel">
-      <div className="flikar" role="group" aria-label="Välj hur du vill äta">
-        {EXEMPEL.map((e, i) => (
-          <button
-            key={e.profil}
-            type="button"
-            className={`flik${i === valt ? " vald" : ""}`}
-            aria-pressed={i === valt}
-            onClick={() => setValt(i)}
-          >
-            {e.profil}
-          </button>
-        ))}
-      </div>
-
       <div className="exempel-grid">
         <div className="kort">
           <h3>Inköpslista</h3>
@@ -52,7 +35,9 @@ export default function Exempelvecka() {
 
       <p className="forklaring">
         Det här är ett exempel för en person, utan priser. När MatKronan öppnar räknar den fram
-        listan utifrån din veckobudget och din butik, och visar pris, källa och datum för varje vara.
+        listan utifrån din veckobudget
+        {kedja && kedja !== "Annan" ? ` och priserna på ${kedja}` : " och din butik"}, och visar
+        pris, källa och datum för varje vara.
       </p>
     </div>
   );

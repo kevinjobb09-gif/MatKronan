@@ -2,12 +2,15 @@
 
 export const KEDJOR = ["Lidl", "Willys", "ICA", "Coop", "Hemköp", "Annan"] as const;
 export const PROFILER = ["Student", "Bor själv", "Annat"] as const;
+export const KOST = ["Vardaglig", "Vegan", "Proteinmaxxare"] as const;
+export type Kost = (typeof KOST)[number];
 
 export type WaitlistRad = {
   email: string;
   kedja: string | null;
   profil: string | null;
   manadsbudget: number | null;
+  kost: string | null;
 };
 
 export type Resultat =
@@ -31,6 +34,8 @@ export function kontrollera(body: unknown): Resultat {
   const kedja = typeof b.kedja === "string" && (KEDJOR as readonly string[]).includes(b.kedja) ? b.kedja : null;
   const profil = typeof b.profil === "string" && (PROFILER as readonly string[]).includes(b.profil) ? b.profil : null;
 
+  const kost = typeof b.kost === "string" && (KOST as readonly string[]).includes(b.kost) ? b.kost : null;
+
   let manadsbudget: number | null = null;
   if (b.manadsbudget !== undefined && b.manadsbudget !== null && b.manadsbudget !== "") {
     const n = Number(b.manadsbudget);
@@ -40,5 +45,5 @@ export function kontrollera(body: unknown): Resultat {
     manadsbudget = n;
   }
 
-  return { ok: true, rad: { email, kedja, profil, manadsbudget } };
+  return { ok: true, rad: { email, kedja, profil, manadsbudget, kost } };
 }
