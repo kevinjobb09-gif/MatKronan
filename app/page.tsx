@@ -32,19 +32,19 @@ const funktioner = [
 const fragor = [
   {
     f: "Vad kostar det?",
-    s: "Vi har inte bestämt det än. De som står på väntelistan får veta först.",
+    s: "Just nu är allt gratis: testet, exempelveckan och väntelistan. Planen är att MatKronan ska vara gratis ett bra tag framöver. Om något någon gång skulle kosta pengar säger vi det tydligt i förväg, och du betalar aldrig något utan att själv välja det.",
   },
   {
     f: "Är priserna exakta?",
-    s: "Inte på öret. Priser kan skilja mellan butiker och ändras varje vecka. Vi visar alltid var och när ett pris gäller, och du kan lägga in dina egna priser från din butik.",
+    s: "Nästan, men inte på öret. Priserna skiljer sig lite mellan butiker och ändras från vecka till vecka. Därför visar vi alltid var och när ett pris gäller, och du kan själv skriva in priserna från din butik.",
   },
   {
     f: "Är MatKronan kopplad till någon matkedja?",
-    s: "Nej. MatKronan är fristående och står på din sida, inte butikens.",
+    s: "Nej, MatKronan är helt fristående. Vi står på din sida och vill att du ska få ut så mycket mat som möjligt för pengarna, oavsett var du handlar.",
   },
   {
     f: "När öppnar ni?",
-    s: "Vi bygger just nu. Skriv upp dig så mejlar vi när det är dags.",
+    s: "Vi bygger för fullt just nu! Skriv upp dig på väntelistan så mejlar vi dig så fort MatKronan är redo att testas.",
   },
 ];
 
