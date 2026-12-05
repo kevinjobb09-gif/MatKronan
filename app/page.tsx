@@ -48,9 +48,36 @@ const fragor = [
   },
 ];
 
+// Strukturerad data så att Google förstår vad sajten är.
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://matkronan.se/#org",
+      name: "MatKronan",
+      url: "https://matkronan.se",
+      logo: "https://matkronan.se/icon.png",
+      email: process.env.NEXT_PUBLIC_CONTACT_EMAIL || undefined,
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://matkronan.se/#webbplats",
+      name: "MatKronan",
+      url: "https://matkronan.se",
+      inLanguage: "sv-SE",
+      publisher: { "@id": "https://matkronan.se/#org" },
+    },
+  ],
+};
+
 export default function Hem() {
   return (
     <ValProvider>
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+    />
     <main>
       <header className="hero">
         <div className="wrap">

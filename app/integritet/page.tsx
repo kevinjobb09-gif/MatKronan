@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Integritet – MatKronan" };
+export const metadata: Metadata = {
+  title: "Integritet – MatKronan",
+  alternates: { canonical: "/integritet" },
+};
 
 export default function Integritet() {
   const kontakt = site.kontakt;

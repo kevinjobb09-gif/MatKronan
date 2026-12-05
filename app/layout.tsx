@@ -5,9 +5,10 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://matkronan.se"),
   openGraph: { siteName: "MatKronan", locale: "sv_SE", type: "website" },
   twitter: { card: "summary_large_image" },
-  title: "MatKronan – matbudgeten som börjar med dina pengar",
+  title: "MatKronan – matbudget, inköpslista och recept för studenter",
   description:
-    "Skriv in din månadsbudget och din butik. MatKronan gör veckans inköpslista och recept, och sparar en pott till fri handling. Skriv upp dig på väntelistan.",
+    "Planera maten efter din budget. Skriv in vad du har att handla för i månaden, välj butik och hur du vill äta, och se en veckas inköpslista och billiga recept. Gratis.",
+  alternates: { canonical: "/" },
 };
 
 export const viewport: Viewport = {
