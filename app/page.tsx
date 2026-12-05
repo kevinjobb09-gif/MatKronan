@@ -1,3 +1,4 @@
+import Exempelvecka from "@/components/Exempelvecka";
 import Kalkylator from "@/components/Kalkylator";
 import Vantelista from "@/components/Vantelista";
 
@@ -69,7 +70,7 @@ export default function Hem() {
           </p>
           <div className="knappar">
             <a href="#vantelista" className="knapp">Skriv upp dig på väntelistan</a>
-            <a href="#kalkylator" className="knapp knapp-ljus">Testa kalkylatorn</a>
+            <a href="#kalkylator" className="knapp knapp-ljus">Testa och se en exempelvecka</a>
           </div>
         </div>
       </header>
@@ -93,6 +94,10 @@ export default function Hem() {
         <h2>Testa: hur blir din månad?</h2>
         <p className="under">Så delar MatKronan upp budgeten. Ändra beloppen och se.</p>
         <Kalkylator />
+
+        <h2 className="mellanrubrik">Så kan en vecka se ut</h2>
+        <p className="under">Välj hur du vill äta och se en exempelvecka: inköpslista och recept.</p>
+        <Exempelvecka />
       </section>
 
       <section className="wrap sektion">
