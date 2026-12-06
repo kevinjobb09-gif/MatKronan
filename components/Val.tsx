@@ -12,6 +12,8 @@ type Val = {
   setKost: (k: Kost) => void;
   kedja: string | null;
   setKedja: (k: string) => void;
+  anmald: boolean;
+  setAnmald: (v: boolean) => void;
 };
 
 const ValContext = createContext<Val | null>(null);
@@ -21,6 +23,7 @@ export function ValProvider({ children }: { children: React.ReactNode }) {
   const [budgetAndrad, setBudgetAndrad] = useState(false);
   const [kost, setKost] = useState<Kost | null>(null);
   const [kedja, setKedja] = useState<string | null>(null);
+  const [anmald, setAnmald] = useState(false);
 
   function setBudget(n: number) {
     setBudgetRaw(Math.max(0, Math.min(20000, Math.round(n) || 0)));
@@ -28,7 +31,7 @@ export function ValProvider({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <ValContext.Provider value={{ budget, setBudget, budgetAndrad, kost, setKost, kedja, setKedja }}>
+    <ValContext.Provider value={{ budget, setBudget, budgetAndrad, kost, setKost, kedja, setKedja, anmald, setAnmald }}>
       {children}
     </ValContext.Provider>
   );

@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { PROFILER, type Kost } from "@/lib/waitlist";
+import { rakna } from "./Matning";
 import { BUTIKSKORT, KOSTKORT } from "./Testa";
 import { useVal } from "./Val";
 import Valkort from "./Valkort";
 
-type Status = "redo" | "skickar" | "klar" | "fel";
+type Status = "redo" | "skickar" | "fel";
 
 const JAG_AR = [
   { varde: "Student", ikon: "🎓", titel: "Student" },
@@ -14,13 +15,16 @@ const JAG_AR = [
   { varde: "Annat", ikon: "🙂", titel: "Annat" },
 ] as const satisfies readonly { varde: (typeof PROFILER)[number]; ikon: string; titel: string }[];
 
-export default function Vantelista() {
-  const { budget, budgetAndrad, kost, setKost, kedja, setKedja } = useVal();
-  const [profil, setProfil] = useState<string | null>(null);
+const DELA_URL = "https://matkronan.se/?utm_source=delning";
+const DELA_TEXT = "MatKronan gör matbudgeten åt dig som bor själv. Testa din budget gratis:";
+
+/** Skickar anmälan. Delas av snabbformuläret i testet och väntelistan. */
+function useAnmalan(plats: "test" | "lista") {
+  const { budget, budgetAndrad, kost, kedja, setAnmald } = useVal();
   const [status, setStatus] = useState<Status>("redo");
   const [fel, setFel] = useState("");
 
-  async function skicka(e: React.FormEvent<HTMLFormElement>) {
+  async function skicka(e: React.FormEvent<HTMLFormElement>, profil: string | null = null) {
     e.preventDefault();
     const f = new FormData(e.currentTarget);
     setStatus("skickar");
@@ -45,24 +49,101 @@ export default function Vantelista() {
         setStatus("fel");
         return;
       }
-      setStatus("klar");
+      rakna(plats === "test" ? "anmalan_test" : "anmalan_lista");
+      setAnmald(true);
     } catch {
       setFel("Ingen kontakt med servern. Försök igen.");
       setStatus("fel");
     }
   }
 
-  if (status === "klar") {
-    return (
-      <div className="tack" role="status">
-        <strong>Tack! Du står på listan.</strong>
-        <p>Vi mejlar dig när MatKronan öppnar. Inget annat.</p>
-      </div>
-    );
+  return { status, fel, skicka };
+}
+
+function Samtycke() {
+  return (
+    <label className="samtycke">
+      <input type="checkbox" name="samtycke" required />
+      <span>
+        Jag godkänner att MatKronan sparar mina uppgifter för att mejla mig när tjänsten öppnar.
+        Du kan när som helst be oss radera dem. <a href="/integritet">Läs mer</a>.
+      </span>
+    </label>
+  );
+}
+
+function Fallor() {
+  // Dolt fält för att stoppa spambottar
+  return <input type="text" name="webbplats" tabIndex={-1} autoComplete="off" className="dold" aria-hidden="true" />;
+}
+
+/** Tack-rutan med dela-knapp. */
+export function Tack() {
+  const [kopierad, setKopierad] = useState(false);
+
+  async function dela() {
+    rakna("dela");
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: "MatKronan", text: DELA_TEXT, url: DELA_URL });
+        return;
+      }
+      await navigator.clipboard.writeText(`${DELA_TEXT} ${DELA_URL}`);
+      setKopierad(true);
+    } catch {
+      // Avbruten delning är inget fel.
+    }
   }
 
   return (
-    <form className="form" onSubmit={skicka} noValidate>
+    <div className="tack" role="status">
+      <strong>Tack! Du står på listan.</strong>
+      <p>Vi mejlar dig när MatKronan öppnar. Inget annat.</p>
+      <p>Känner du någon som ska flytta hemifrån eller bor själv?</p>
+      <button type="button" className="knapp" onClick={dela}>
+        Tipsa en kompis
+      </button>
+      {kopierad && <p className="liten">Länken är kopierad. Klistra in den där du vill dela.</p>}
+    </div>
+  );
+}
+
+/** Kort anmälan direkt i testet: valen är redan gjorda, bara mejl och samtycke kvar. */
+export function SnabbAnmalan() {
+  const { anmald } = useVal();
+  const { status, fel, skicka } = useAnmalan("test");
+
+  if (anmald) return <Tack />;
+
+  return (
+    <form className="form snabb" onSubmit={(e) => skicka(e)} noValidate>
+      <div>
+        <strong>Vill du ha det här på riktigt?</strong>
+        <p className="liten">MatKronan byggs just nu. Skriv upp dig, så sparar vi dina val och mejlar när den öppnar.</p>
+      </div>
+      <label className="falt">
+        <span>Mejladress</span>
+        <input type="email" name="email" required autoComplete="email" placeholder="namn@exempel.se" />
+      </label>
+      <Fallor />
+      <Samtycke />
+      <button type="submit" className="knapp" disabled={status === "skickar"}>
+        {status === "skickar" ? "Skickar…" : "Skriv upp mig"}
+      </button>
+      {fel && <p className="felmeddelande" role="alert">{fel}</p>}
+    </form>
+  );
+}
+
+export default function Vantelista() {
+  const { budget, budgetAndrad, kost, setKost, kedja, setKedja, anmald } = useVal();
+  const [profil, setProfil] = useState<string | null>(null);
+  const { status, fel, skicka } = useAnmalan("lista");
+
+  if (anmald) return <Tack />;
+
+  return (
+    <form className="form" onSubmit={(e) => skicka(e, profil)} noValidate>
       <label className="falt">
         <span>Mejladress</span>
         <input type="email" name="email" required autoComplete="email" placeholder="namn@exempel.se" />
@@ -96,16 +177,8 @@ export default function Vantelista() {
         <p className="liten">Vi sparar också din budget från testet: {budget.toLocaleString("sv-SE")} kr i månaden.</p>
       )}
 
-      {/* Dolt fält för att stoppa spambottar */}
-      <input type="text" name="webbplats" tabIndex={-1} autoComplete="off" className="dold" aria-hidden="true" />
-
-      <label className="samtycke">
-        <input type="checkbox" name="samtycke" required />
-        <span>
-          Jag godkänner att MatKronan sparar mina uppgifter för att mejla mig när tjänsten öppnar.
-          Du kan när som helst be oss radera dem. <a href="/integritet">Läs mer</a>.
-        </span>
-      </label>
+      <Fallor />
+      <Samtycke />
 
       <button type="submit" className="knapp" disabled={status === "skickar"}>
         {status === "skickar" ? "Skickar…" : "Skriv upp mig"}

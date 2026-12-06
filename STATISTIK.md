@@ -1,14 +1,14 @@
 # MatKronan – statistik (statistikchattens anteckningar)
 
-Status 5 dec 2026: FÖRSLAG, väntar på Kevins val. Inget är byggt än.
+Status 6 dec 2026: Kevin valde A + förbättring 1 (anmälan i testet) och 2 (dela-knapp). Byggt på claude/statistik-hemsida, väntar på tabellen besok och Kevins "ja, publicera". Veckorapport: supabase/veckorapport.sql.
 
 ## Mätning (förslag: egen räknare i Supabase)
 - Ingen cookie, ingen localStorage/sessionStorage, ingen IP sparas, inget id per person.
 - Varje sidvisning och några händelser skickas till `/api/besok` och sparas som en rad
   i tabellen `besok` (Supabase, EU): dag, händelse, källa (utm_source), medium, kampanj,
   hänvisande domän (bara domänen, t.ex. `l.instagram.com`) och mobil/dator.
-- Händelser: `visning`, `test_start` (första valet i testet), `exempelvecka`
-  (matval gjort), `anmalan` (lyckad anmälan till väntelistan).
+- Händelser: `visning`, `test_start` (första valet i testet), `exempelvecka`, `anmalan_test`, `anmalan_lista`, `dela`
+  (matval gjort).
 - Källan sparas INTE på väntelista-raden, så mejl och källa kopplas aldrig ihop.
 - Rapport: sammanräknade siffror per vecka och källa. Inga mejladresser.
 

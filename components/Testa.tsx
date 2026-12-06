@@ -4,8 +4,10 @@ import { useState } from "react";
 import { foreslagenFriHandling, veckoplan, type Upplagg } from "@/lib/budget";
 import { KEDJOR, type Kost } from "@/lib/waitlist";
 import Exempelvecka from "./Exempelvecka";
+import { rakna } from "./Matning";
 import { useVal } from "./Val";
 import Valkort from "./Valkort";
+import { SnabbAnmalan } from "./Vantelista";
 
 const kr = (n: number) => `${n.toLocaleString("sv-SE")} kr`;
 
@@ -40,7 +42,10 @@ export default function Testa() {
             step={100}
             value={budget}
             aria-label="Matbudget i kronor per månad"
-            onChange={(e) => setBudget(Number(e.target.value))}
+            onChange={(e) => {
+              rakna("test_start");
+              setBudget(Number(e.target.value));
+            }}
           />
           <span>kr</span>
         </div>
@@ -50,7 +55,10 @@ export default function Testa() {
               key={n}
               type="button"
               className={`chip${budget === n ? " vald" : ""}`}
-              onClick={() => setBudget(n)}
+              onClick={() => {
+                rakna("test_start");
+                setBudget(n);
+              }}
             >
               {kr(n)}
             </button>
@@ -64,7 +72,11 @@ export default function Testa() {
           rubrik={<span className="steg-rubrik"><span className="nr">2</span> Hur vill du äta?</span>}
           alternativ={KOSTKORT}
           valt={kost}
-          onVal={(v) => setKost(v as Kost)}
+          onVal={(v) => {
+            rakna("test_start");
+            rakna("exempelvecka");
+            setKost(v as Kost);
+          }}
         />
       </div>
 
@@ -74,7 +86,10 @@ export default function Testa() {
           rubrik={<span className="steg-rubrik"><span className="nr">3</span> Var handlar du mest?</span>}
           alternativ={BUTIKSKORT}
           valt={kedja}
-          onVal={setKedja}
+          onVal={(v) => {
+            rakna("test_start");
+            setKedja(v);
+          }}
           kompakt
         />
       </div>
@@ -141,7 +156,7 @@ export default function Testa() {
         <p className="tips">👆 Välj hur du vill äta i steg 2, så ser du en exempelvecka med inköpslista och recept.</p>
       )}
 
-      <a href="#vantelista" className="knapp">Spara mina val och skriv upp mig</a>
+      <SnabbAnmalan />
     </div>
   );
 }

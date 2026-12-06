@@ -1,3 +1,4 @@
+import Matning from "@/components/Matning";
 import Testa from "@/components/Testa";
 import { ValProvider } from "@/components/Val";
 import Vantelista from "@/components/Vantelista";
@@ -114,6 +115,7 @@ export default function Hem() {
           <p className="liten">MatKronan är fristående och inte kopplad till någon matkedja.</p>
         </div>
       </footer>
+      <Matning />
     </main>
     </ValProvider>
   );

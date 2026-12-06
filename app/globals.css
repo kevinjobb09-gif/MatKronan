@@ -263,3 +263,8 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
   .valkort-rad:not(.kompakt) .valkort-ikon { grid-row: span 2; align-self: center; }
   .valkort-rad:not(.kompakt) .valkort.vald::after { top: 50%; right: 14px; transform: translateY(-50%); }
 }
+
+/* Anmälan direkt i testet */
+.form.snabb { max-width: none; border-color: var(--gron); }
+.form.snabb p { margin: 4px 0 0; }
+.tack .knapp { justify-self: start; }

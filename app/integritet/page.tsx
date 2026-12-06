@@ -41,6 +41,16 @@ export default function Integritet() {
         I en databas hos Supabase på servrar inom EU. Bara MatKronan kommer åt dem.
       </p>
 
+      <h2>Besöksstatistik</h2>
+      <p>
+        Vi räknar hur många som besöker sidan och använder testet, utan cookies och utan att
+        spara något i din webbläsare. Vi sparar inte din IP-adress och inget som kan kopplas till
+        dig: bara vilken händelse det var (t.ex. sidvisning eller anmälan), varifrån länken kom
+        (t.ex. TikTok), domännamnet på sidan du kom från, om du använder mobil eller dator, och
+        datum och timme. Statistiken kopplas aldrig ihop med väntelistan. Laglig grund: vårt
+        berättigade intresse av att förstå hur sidan används (artikel 6.1 f i GDPR).
+      </p>
+
       <h2>Dina rättigheter</h2>
       <p>
         Du har rätt att få veta vilka uppgifter vi har om dig, att få dem rättade eller
