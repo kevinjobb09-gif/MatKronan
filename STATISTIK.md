@@ -1,6 +1,6 @@
 # MatKronan – statistik (statistikchattens anteckningar)
 
-Status 7 dec 2026: LIVE på matkronan.se (main = ece1273): räknaren, anmälan i testet och dela-knappen. Veckorapport: supabase/veckorapport.sql.
+Status 7 dec 2026: LIVE på matkronan.se (main = ece1273) och verifierad: Kevin såg raderna med kalla=test i besok. Search Console kopplad (domän), sitemap inskickad, indexering begärd. Veckorapport: supabase/veckorapport.sql, första rapport sön 13 dec.
 
 ## Mätning (egen räknare i Supabase)
 - Ingen cookie, ingen localStorage/sessionStorage, ingen IP sparas, inget id per person.
