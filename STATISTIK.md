@@ -1,8 +1,8 @@
 # MatKronan – statistik (statistikchattens anteckningar)
 
-Status 6 dec 2026: Kevin valde A + förbättring 1 (anmälan i testet) och 2 (dela-knapp). Byggt på claude/statistik-hemsida, väntar på tabellen besok och Kevins "ja, publicera". Veckorapport: supabase/veckorapport.sql.
+Status 7 dec 2026: LIVE på matkronan.se (main = ece1273): räknaren, anmälan i testet och dela-knappen. Veckorapport: supabase/veckorapport.sql.
 
-## Mätning (förslag: egen räknare i Supabase)
+## Mätning (egen räknare i Supabase)
 - Ingen cookie, ingen localStorage/sessionStorage, ingen IP sparas, inget id per person.
 - Varje sidvisning och några händelser skickas till `/api/besok` och sparas som en rad
   i tabellen `besok` (Supabase, EU): dag, händelse, källa (utm_source), medium, kampanj,
