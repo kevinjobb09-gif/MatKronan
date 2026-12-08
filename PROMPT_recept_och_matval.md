@@ -1,135 +1,137 @@
-# Prompt: Recept, matval och receptstilar i MatKronan (version 2)
-
-Version 2, 8 dec 2026. Uppdaterad med Kevins svar. Klistras in i huvudchatten "Matkronan" när Kevin har svarat på följdfrågorna och skrivit "ja, planera".
+# Prompt: Recept, matval och receptstilar i MatKronan (version 3)
 
 ## 1. Din uppgift
 Du är utvecklare och produktansvarig för MatKronan (matkronan.se). Läs CLAUDE.md, GROWTH.md och TEAM.md först.
 
-Skriv INTE kod i det här steget. Ditt första svar ska vara:
-1. En plan i små steg som kan publiceras ett i taget, i den ordning som står i avsnitt 6.
-2. För varje steg: vad det kräver (receptbank, bilder, databas, UI) och vad som hör till testet på sajten (fas A) eller den riktiga appen (fas B).
-3. Frågor till Kevin om sånt som fortfarande är oklart.
+Skriv INTE kod nu. Ditt första svar ska vara:
+1. En plan i små steg som kan publiceras ett i taget, i ordningen i avsnitt 7.
+2. Vad varje steg kräver (receptbank, bilder, näringsdata, databas, UI), och om steget hör till testet på sajten (fas A) eller den riktiga appen (fas B).
+3. Frågor till Kevin om sånt som är oklart.
 
 Bygg ingenting förrän Kevin har skrivit "ja, bygg steg X". Inget publiceras på main utan Kevins "ja, publicera".
 
 ## 2. Mål
-MatKronan ska vara en kock och planerare i fickan för den som bor själv. Kunden ska ha det enkelt: tydliga val, tydliga recept och en vecka som passar just hen. Testet på sajten får gärna bli längre, eftersom fler detaljer ger bättre resultat. Det ska ändå kännas snabbt (se 3.8).
+MatKronan ska vara en kock och planerare i fickan för den som bor själv. Kunden ska ha det enkelt: tydliga val, tydliga recept och en vecka som passar just hen. Testet får bli längre med fler frågor, eftersom fler detaljer ger bättre resultat. Det ska ändå kännas lätt (se 3.9).
 
 ## 3. Funktioner (Kevins beslut)
 
 ### 3.1 Alltid en person
-Alla recept och mängder är för en person. Det finns inget val för fler personer.
+Alla recept och mängder är för en person.
 
-### 3.2 Tid: kunden bestämmer
-Dela upp tiden i två delar så att valet blir rättvist:
-- **Aktiv tid**, alltså tid man står och hackar och steker. Val: max 15, 30 eller 45 min, eller "spelar ingen roll".
-- **Total tid**, där ugn och väntan räknas in. Val: max 30 min, 1 timme, eller "spelar ingen roll".
+### 3.2 Måltider
+- Standard är **lunch och middag alla 7 dagar**.
+- Kunden kan **välja bort lunch vissa dagar**, eller **byta lunch mot frukost** de dagarna. Enkel frukost är till exempel kvarg med bär, macka med äggröra eller gröt.
+- En vecka har **max 7 olika rätter**. Standard är **4 rätter**, och kunden kan ändra till 1–7.
+- **Matlådor:** en rätt kan räcka till 1, 2 eller 3 måltider. Generatorn fördelar rätterna över veckans måltider och räknar ut mängder och inköpslista.
 
-En gryta som står i ugnen i en timme men bara tar 10 minuter att förbereda ska alltså passa den som vill ha lite aktiv tid. Varje recept visar båda tiderna.
+### 3.3 Tid
+Kunden väljer två tider:
+- **Aktiv tid** (tid man står och lagar): max 15, 30 eller 45 min, eller "spelar ingen roll".
+- **Total tid** (med ugn och väntan): max 30 min, 1 timme, eller "spelar ingen roll".
 
-### 3.3 Måltider: lunch och middag, matlådor valfritt
-- Veckan planeras för **lunch och middag**.
-- **Frukost är ett tillval** och avstängt som standard ("Lägg till enkel frukost"). Exempel på frukost: kvarg med bär, macka med äggröra eller havregrynsgröt.
-- **Matlådor är valfria.** Har kunden valt matlådor kan en rätt räcka till 1, 2 eller 3 måltider, och kunden väljer själv hur många gånger hen vill äta samma rätt.
-- Det ska gå att välja till exempel "3 olika rätter fördelade på hela veckan", lika väl som "en ny rätt varje dag". Generatorn räknar ut mängderna och inköpslistan efter det.
+Varje recept visar båda tiderna.
 
 ### 3.4 Matpreferenser som flerval
 1. **Hur äter du?** (ett val): Allt möjligt (standard), Vegetariskt, Vegan, Pescetarian.
 2. **Vad är viktigast?** (flera val): Proteinmaxxare, Billigast möjligt, Snabbt, Mättande, Mycket grönt.
-3. **Allergier och undvik** (flera val, se 3.7).
+3. **Allergier och undvik** (se 3.8).
 
-Kombinationer ska fungera. Vegan och Proteinmaxxare ger tofu, tempeh, sojafärs, linser, kikärtor, edamame och proteinpasta. Allt möjligt och Billigast möjligt ger ägg, färs, kyckling, baljväxter, ris och frysta grönsaker.
+Kombinationer ska fungera, till exempel Vegan och Proteinmaxxare eller Allt möjligt och Billigast möjligt.
 
 ### 3.5 Receptstil (flera val)
-Klassiskt, Snabbt, Trendigt, Mealprep, Studenthack och Världens kök.
+Klassiskt, Snabbt, Trendigt, Mealprep, Studenthack och Världens kök. Väljer man flera blir det en mix. Trendigt blandas in men tar inte över. Ett val styr hur mycket: "Lite trendigt" eller "Mycket trendigt".
 
-Väljer kunden flera stilar blir det en mix. Trendigt ska blandas in och inte ta över helt. Ett val styr hur mycket: "Lite trendigt" eller "Mycket trendigt".
+**Trendiga rätter som ska med (Kevins val):**
+1. Sötpotatis i airfryer med stekt nötfärs, sallad och valfri sås
+2. Italienska köttbullar i tomatsås
+3. Proteinbowl med tacofärs, ris, bönor och keso
+4. Pizza på libabröd med mager ost och en proteinkälla (kalkon, tonfisk eller kycklingkebab). Till den en dipp: lätt bearnaise-crème fraiche, eller en sås på naturell kvarg och kryddor.
+5. Kyckling i airfryer med ris
+6. One-pot krämig kycklingpasta
 
-**Startlista med 20 trendiga rätter.** De är hämtade från artiklar om virala TikTok-trender 2025–2026. Kevin stryker och lägger till efter vad han ser i TikTok-appen. Alla recept skrivs själva, och ingen kreatörs text, bild eller video kopieras.
-1. Sötpotatis i airfryer med stekt nötfärs, vitlökssås och sallad
-2. Proteinbowl med tacokryddad färs, ris, bönor, keso och chili/honung
-3. Kesobröd (flatbröd av keso och ägg) som wrap
-4. Smash-tacos (färs pressad mot tortillan i stekpannan)
-5. Ugnsbakad fetaostpasta med körsbärstomater
-6. Matig bönsallad (mealprep som håller flera dagar)
-7. Dumplinglasagne (frysta dumplings i form med tomatsås och ost)
-8. Kycklingspett med vitlök och parmesan i airfryer
-9. Italienska köttbullar i tomatsås i ugn
-10. Gochujang-nudlar med ägg
-11. Krispig vitkål i ugn eller airfryer (kålbiffar)
-12. Ägg-wrap (ägget blir själva "tortillan")
-13. Krispig tofu i airfryer med soja och sötning
-14. Smashad potatis med kyckling och sås
-15. One-pot-pasta (allt i en kastrull)
-16. Krämig kyckling med soltorkade tomater ("marry me"-kyckling)
-17. Smörbönor i tomatsås med fetaost
-18. Tortillapizza i airfryer
-19. Rispappers-dumplings med färs eller tofu
-20. Proteinglass med fryst banan och kvarg (efterrätt eller mellanmål)
+**Fler att granska** (från artiklar om TikTok-trender, Kevin väljer): kesobröd-wrap, smash-tacos, ugnsbakad fetaostpasta, matig bönsallad, dumplinglasagne, gochujang-nudlar med ägg, krispig tofu i airfryer, smashad potatis med kyckling, "marry me"-kyckling, smörbönor i tomatsås med feta, rispappers-dumplings och proteinglass på banan och kvarg.
 
-### 3.6 Tydliga recept med bild
+Alla recept skrivs själva. Ingen kreatörs text, bild eller video kopieras. Skriv ingredienser generiskt utan varumärken (till exempel "lätt bearnaise-crème fraiche", inte ett märkesnamn), så att det inte ser ut som ett samarbete.
+
+### 3.6 Tydliga recept
 Varje recept har:
-- **Bild som visar exakt den rätten.** Bilden får aldrig vara missvisande. Ordning för var bilden kommer ifrån:
-  1. **Egna foton.** Kevin provlagar och granskar ändå recepten, så han fotar samtidigt. Det är bäst för både trovärdighet och upphovsrätt.
-  2. **Bilder med fri licens**, till exempel Unsplash eller Pexels. Används bara om bilden verkligen visar samma rätt, och licens och fotograf sparas.
-  3. **AI-bild som sista utväg**, märkt "AI-genererad bild".
-
-  Bilder får aldrig tas från Google, matsajter, kedjor eller TikTok.
+- **Bild** (se 3.7).
 - Ingredienser med mängd för en portion, och för matlådor om det valts.
 - Numrerade steg med tid och temperatur, till exempel "Airfryer 200 °C i 18 min, vänd efter halva tiden".
-- Aktiv tid och total tid, svårighet, utrustning (spis, ugn, airfryer, mikro).
-- Förvaring ("håller 3 dagar i kylen och går att frysa") och byten ("ingen airfryer? ugn 225 °C i 25 min").
-- Allergener tydligt markerade (se 3.7).
+- Aktiv tid och total tid, och vilken utrustning som behövs.
+- **Näring per portion:** kcal, protein och kolhydrater.
+  - Räknas fram från Livsmedelsverkets livsmedelsdatabas, och källan anges.
+  - Märks "ungefärliga värden".
+  - Visas för alla, men framhävs för den som har valt Proteinmaxxare.
+- **Svårighet:** recept kan inte väljas bort efter svårighet. Svårare recept får en etikett under receptet: "Lite svårare recept".
+- Knappen **"Byt recept"** under varje recept, som ger ett nytt som passar samma val.
+- Förvaring, byten ("ingen airfryer? ugn 225 °C i 25 min") och allergener.
 
-### 3.7 Allergier: det som krävs
+### 3.7 Bilder
+- Varje recept ska ha en bild som visar exakt den rätten och inte är missvisande.
+- Google och Pinterest får användas för att **hitta** bilder, men en bild får bara användas om den har en licens som tillåter det. Det gäller till exempel CC0, Unsplash- och Pexels-licensen, eller Creative Commons med namn på fotografen.
+- Licensen kontrolleras på bildens **originalkälla**. För varje bild sparas länk, fotograf och licens.
+- Det mesta på Pinterest och Google är upphovsrättsskyddat även om det inte står något. Om licensen inte går att hitta används inte bilden.
+- Bästa alternativet är egna foton när Kevin provlagar.
+- AI-bild bara i sista hand, med en liten text på bilden: "AI-genererad prototypbild. Din rätt kan se annorlunda ut."
+
+### 3.8 Allergier (sparas, med samtycke)
 **Recepten**
-- Varje recept och ingrediens taggas med EU:s 14 allergener: gluten, kräftdjur, ägg, fisk, jordnötter, soja, mjölk/laktos, nötter, selleri, senap, sesam, sulfiter, lupin och blötdjur.
-- Kevin kontrollerar taggarna när han granskar receptet.
-- Väljer kunden en allergi visas inga recept som innehåller den. Byten föreslår bara varor utan den.
+- Varje recept och ingrediens taggas med EU:s 14 allergener: gluten, kräftdjur, ägg, fisk, jordnötter, soja, mjölk, nötter, selleri, senap, sesam, sulfiter, lupin och blötdjur. Kevin kontrollerar taggarna.
+- Recept med vald allergen visas aldrig. Byten föreslår bara varor utan den.
+- Skriv aldrig "allergisäkert". Visa alltid: "Kontrollera alltid förpackningen. Innehåll och spår kan variera mellan märken och butiker."
 
-**Ärlig text**
-- Skriv aldrig "allergisäkert".
-- Visa alltid texten "Kontrollera alltid förpackningen. Innehåll och spår kan variera mellan märken och butiker."
+**Spara allergier** (Kevin vill det för statistik). Allergier är hälsouppgifter enligt GDPR, så det kräver:
+1. Ett **separat, frivilligt samtycke** som inte är förifyllt, till exempel: "Jag samtycker till att MatKronan sparar mina allergier för att anpassa recept och för statistik. Statistiken visas bara som sammanräknade siffror."
+2. Att kunden kan skriva upp sig och använda testet **utan** att lämna allergier.
+3. Att integritetssidan beskriver vad som sparas, varför, hur länge och hur man raderar det.
+4. Att statistiken bara visas sammanräknad, aldrig per person (STATISTIK.md).
+5. Att allergierna sparas i Supabase (EU), skrivs bara av servern och kan raderas.
 
-**GDPR** (allergier räknas som hälsouppgifter)
-- **I testet** används allergivalen bara i webbläsaren för att filtrera recept. De sparas inte och skickas inte till väntelistan.
-- Ska allergier sparas senare (i appen) krävs:
-  - ett separat och uttryckligt samtycke för just allergier
-  - att integritetssidan uppdateras
-  - att uppgifterna går att radera
-  - att de bara används för att välja recept
+Huvudchatten äger databasen och skriver SQL:en. Kevin godkänner texterna innan de publiceras.
 
-  Kevin godkänner det först.
+### 3.9 Ett längre test som känns lätt
+- Ett steg per skärm, med "Steg 3 av 9".
+- Valfria frågor har "Hoppa över". "Tillbaka" behåller alla val.
+- Ordning:
+  1. Budget
+  2. Hur äter du
+  3. Vad är viktigast
+  4. Allergier
+  5. Receptstil
+  6. Tid
+  7. Utrustning
+  8. Måltider (antal rätter, lunch eller frukost, matlådor)
+  9. Butik
 
-### 3.8 Ett längre test som ändå känns lätt
-- Ett steg per skärm, med en förloppsindikator ("Steg 3 av 7").
-- Valfria frågor har knappen "Hoppa över".
-- "Tillbaka" och "Ändra" fungerar utan att man tappar sina val.
-- Förslag på ordning: budget, hur äter du, vad är viktigast, allergier/undvik, receptstil, tid, matlådor/frukost, butik, och sist resultatet.
+  Sist kommer resultatet.
+- **Utrustning** (flera val): spis, ugn, varmluftsugn, airfryer, mikro och vattenkokare. Recept som kräver något man inte har visas med ett alternativ, eller inte alls.
 
-### 3.9 Knappen "Nya recept" och byten
-- Byt hela veckan, byt ett recept ("Byt det här"), och lås favoriter med ett hänglås.
-- **Byta vara:** kunden väljer själv vilken vara som ska bytas. Förslagen har samma roll i maten (protein mot protein) och **ligger nära i pris**.
+### 3.10 Nya recept och byten
+- Byt hela veckan, byt ett recept, och lås favoriter med ett hänglås.
+- **Byta vara:** kunden väljer vilken vara som ska bytas. Förslagen har samma roll i maten och **ligger nära i pris**.
   - Prisdelen kräver riktiga priser med källa och datum, alltså fas B.
   - I testet visas förslag med samma roll och texten "Pris visas när MatKronan öppnar".
-- Inköpslistan och recepten uppdateras direkt.
 
 ## 4. Receptbanken
-- Börja med cirka 60 egna recept, så att alla kombinationer av kost, stil och allergier ger minst 5–7 rätter. Räkna ut täckningen och visa var det saknas recept.
-- Varje recept har status **utkast**, **provlagat** eller **godkänt av Kevin**. Bara godkända recept visas på sajten.
-- Ingredienserna kopplas till samma varulista som budgetmotorn (`lib/budget.ts`).
+- Börja med cirka 60 egna recept, så att varje vanlig kombination av kost, stil och allergi ger minst 5–7 rätter. Visa var det saknas recept.
+- Varje recept har status **utkast**, **provlagat** eller **godkänt av Kevin**. Bara godkända recept visas.
+- Ingredienserna kopplas till samma varulista som budgetmotorn (`lib/budget.ts`), och till Livsmedelsverkets data för näringen.
 - Generatorn är vanlig kod med regler, inte AI. AI får hjälpa till att skriva receptutkast som Kevin granskar.
 
 ## 5. Regler som alltid gäller
-- Inga påhittade siffror, omdömen eller löften (marknadsföringslagen). Inga priser utan källa och datum.
+- Inga påhittade siffror, omdömen eller löften (marknadsföringslagen). Inga priser utan källa och datum. Näringsvärden alltid med källa och "ungefärliga värden".
 - Inga kedjelogotyper, produktbilder eller kopierade texter och bilder. Inget automatiskt hämtande från kedjornas sajter. Rör aldrig ICA:s data.
-- Inga näringspåståenden utan källa. Visas protein per portion ska det räknas fram från Livsmedelsverkets livsmedelsdatabas, och källan ska anges.
 - `npm test` och `npm run build` ska gå igenom, och sidan ska kollas i 390 px bredd innan publicering.
 - Svara Kevin på svenska, kort, och avsluta med numrerade steg.
 
-## 6. Ordning (Kevins prioritet)
-1. **Flera matval samtidigt och receptstil** i testet, inklusive allergier som bara filtrerar i webbläsaren.
-2. **Tydliga recept**: mängder, steg, båda tiderna, allergener och bild. Börja med recept för exempelveckorna.
-3. **Det längre testet** med ett steg per skärm, tidsval, matlådor och frukost som tillval.
-4. **"Nya recept", lås och byt recept** med en större receptbank.
-5. **Byta varor med prisförslag** (fas B, kräver priser).
+## 6. Senare idéer (inte nu)
+Laga-läge med ett steg i taget och timer, inköpslista som går att dela, veckans trend-recept, "töm kylen"-läge, restdag och betyg på recept.
+
+## 7. Ordning (Kevins prioritet)
+1. Flera matval, receptstil, allergier och utrustning i testet (ett steg per skärm).
+2. Tydliga recept med mängder, steg, tider, näring, svårighetsetikett, bild och allergener. Börja med Kevins 6 trendiga rätter och exempelveckorna.
+3. Måltidsval: antal rätter (standard 4, max 7), lunch eller frukost per dag, och matlådor.
+4. "Byt recept", "Nya recept" och lås, med en större receptbank.
+5. Spara allergier med eget samtycke, och statistik på dem.
+6. Byta varor med prisförslag (fas B, kräver priser).
