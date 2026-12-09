@@ -39,3 +39,13 @@ Små bokstäver, inga mellanslag. Samma länk varje gång i samma kanal.
 
 `utm_campaign` = videons/storyns namn, t.ex. `video-a`, `vegan-2000`.
 Biolänken kan bara vara en, så per video går bara att mäta i stories, DM och kommentarsvar.
+
+## Allergier (beslut 9 dec, byggs med receptplanens steg 1 eller 5)
+- Händelse `allergi` + ny kolumn `varde` i `besok`. Check-lista = receptbankens id:n
+  (EU:s 14 + laktos): gluten, kraftdjur, agg, fisk, jordnotter, soja, mjolk, notter,
+  selleri, senap, sesam, sulfiter, lupin, blotdjur, laktos.
+- På allergi-rader sparas BARA dag + varde (källa, medium, kampanj, hänvisning, enhet,
+  timme = null). Max en gång per allergen och sidvisning, när man går vidare i steget.
+- Rapporten visar en allergen först vid minst 5 under perioden, annars "färre än 5".
+- Anropas från components/steg/Allergier.tsx via `rakna('allergi', varde)`.
+  Integritetssidan får en mening om det.
