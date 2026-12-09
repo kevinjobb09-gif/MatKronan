@@ -2,8 +2,8 @@
 
 import { useRef, useState } from "react";
 import { STILAR, UTRUSTNING } from "@/lib/recept/typer";
-import { ATA, DAGAR, VIKTIGAST, type LunchVal } from "@/lib/vecka";
-import { ALLERGENER, type Allergen } from "@/lib/varor";
+import { ATA, DAGAR, VIKTIGAST, sokUndvik } from "@/lib/vecka";
+import { ALLERGENER, VARA, VAROR, type Allergen } from "@/lib/varor";
 import { KEDJOR } from "@/lib/waitlist";
 import { rakna } from "./Matning";
 import { useVal } from "./Val";
@@ -41,6 +41,9 @@ export default function Testa() {
   // Allergier stannar här i webbläsaren. De sparas aldrig och skickas aldrig med anmälan.
   const [allergier, setAllergier] = useState<Allergen[]>([]);
   const topp = useRef<HTMLDivElement>(null);
+  // Det man skriver under "Annat" stannar i rutan och sparas aldrig.
+  const [sok, setSok] = useState("");
+  const traffar = sokUndvik(sok, VAROR);
 
   function ga(n: number) {
     if (steg === 3 && n > steg) for (const a of allergier) rakna("allergi", a); // anonymt, se lib/besok.ts
@@ -121,6 +124,60 @@ export default function Testa() {
               setPlan({ ata: v as typeof plan.ata });
             }}
           />
+        )}
+
+        {steg === 1 && plan.ata === "annat" && (
+          <div className="annat">
+            <label className="falt">
+              <span>Vad äter du inte? <small>(skriv t.ex. fläsk, svamp, koriander)</small></span>
+              <input
+                type="text"
+                value={sok}
+                maxLength={40}
+                autoComplete="off"
+                placeholder="Skriv här…"
+                onChange={(e) => setSok(e.target.value)}
+              />
+            </label>
+            {traffar.length > 0 && (
+              <div className="snabbval" aria-live="polite">
+                {traffar.map((t) => (
+                  <button
+                    key={t.namn}
+                    type="button"
+                    className="chip"
+                    onClick={() => {
+                      setPlan({ undvik: [...new Set([...plan.undvik, ...t.ids])] });
+                      setSok("");
+                    }}
+                  >
+                    + {t.namn}
+                  </button>
+                ))}
+              </div>
+            )}
+            {sok.trim().length >= 2 && traffar.length === 0 && (
+              <p className="liten">Hittar inget som matchar &quot;{sok}&quot; bland våra varor.</p>
+            )}
+            {plan.undvik.length > 0 && (
+              <div className="snabbval">
+                {plan.undvik.map((id) => (
+                  <button
+                    key={id}
+                    type="button"
+                    className="chip vald"
+                    aria-label={`Ta bort ${VARA[id]?.namn} från listan`}
+                    onClick={() => setPlan({ undvik: plan.undvik.filter((x) => x !== id) })}
+                  >
+                    {VARA[id]?.namn} ✕
+                  </button>
+                ))}
+              </div>
+            )}
+            <p className="liten">
+              Vi tar bort det du väljer här ur recepten. Det du skriver sparas inte. Allergier väljer du i steg 4.
+            </p>
+          </div>
         )}
 
         {steg === 2 && (
@@ -271,43 +328,66 @@ export default function Testa() {
               kompakt
             />
 
+            <label className="kryss">
+              <input
+                type="checkbox"
+                checked={plan.enGangPerDag}
+                onChange={(e) => setPlan({ enGangPerDag: e.target.checked })}
+              />
+              <span>
+                <strong>Samma rätt högst en gång per dag</strong>
+                <small>Då blir resterna matlåda dagen efter i stället för samma lunch och middag.</small>
+              </span>
+            </label>
+
             <fieldset className="valkort-grupp">
-              <legend>Mitt på dagen <small>(middag lagar vi alltid)</small></legend>
+              <legend>Vilka måltider vill du ha förslag på? <small>(middag ingår alltid)</small></legend>
               <div className="dagval">
+                <div className="dagval-rad rubriker" aria-hidden="true">
+                  <span />
+                  <span>Frukost</span>
+                  <span>Lunch</span>
+                </div>
                 {DAGAR.map((d, i) => (
-                  <div key={d} className="dagval-rad" role="radiogroup" aria-label={d}>
+                  <div key={d} className="dagval-rad" role="group" aria-label={d}>
                     <span>{d}</span>
-                    {(
-                      [
-                        ["lunch", "Lunch"],
-                        ["frukost", "Frukost"],
-                        ["ingen", "Inget"],
-                      ] as [LunchVal, string][]
-                    ).map(([v, t]) => (
-                      <button
-                        key={v}
-                        type="button"
-                        role="radio"
-                        aria-checked={plan.luncher[i] === v}
-                        className={`chip${plan.luncher[i] === v ? " vald" : ""}`}
-                        onClick={() => {
-                          start();
-                          const l = [...plan.luncher];
-                          l[i] = v;
-                          setPlan({ luncher: l });
-                        }}
-                      >
-                        {t}
-                      </button>
-                    ))}
+                    {(["frukost", "lunch"] as const).map((m) => {
+                      const pa = plan.dagar[i]?.[m] ?? false;
+                      return (
+                        <button
+                          key={m}
+                          type="button"
+                          aria-pressed={pa}
+                          aria-label={`${m === "frukost" ? "Frukost" : "Lunch"} ${d.toLowerCase()}`}
+                          className={`chip${pa ? " vald" : ""}`}
+                          onClick={() => {
+                            start();
+                            const dagar = plan.dagar.map((x, k) => (k === i ? { ...x, [m]: !pa } : x));
+                            setPlan({ dagar });
+                          }}
+                        >
+                          {pa ? "✓ Ja" : "Nej"}
+                        </button>
+                      );
+                    })}
                   </div>
                 ))}
               </div>
-              <p className="liten">
-                &quot;Inget&quot; = du äter i skolan eller på jobbet. &quot;Frukost&quot; = vi föreslår en
-                stor frukost eller brunch i stället.
-              </p>
+              <p className="liten">Nej på lunch = du äter i skolan eller på jobbet.</p>
             </fieldset>
+
+            {plan.dagar.some((d) => d.frukost) && (
+              <Valkort
+                namn="frukoststorlek"
+                rubrik="Hur stor frukost?"
+                alternativ={[
+                  { varde: "liten", ikon: "🥣", titel: "Liten frukost", text: "En vanlig portion" },
+                  { varde: "brunch", ikon: "🍳", titel: "Mer åt brunch", text: "1 ½ portion, håller längre" },
+                ]}
+                valt={plan.frukostStorlek}
+                onVal={(v) => setPlan({ frukostStorlek: v as "liten" | "brunch" })}
+              />
+            )}
           </>
         )}
 

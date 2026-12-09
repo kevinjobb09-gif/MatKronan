@@ -121,7 +121,7 @@ a { color: inherit; }
 }
 .falt { display: grid; gap: 6px; font-weight: 600; }
 .falt small { font-weight: 400; color: var(--text-svag); }
-input[type="number"], input[type="email"], select {
+input[type="number"], input[type="email"], input[type="text"], select {
   font: inherit;
   width: 100%;
   padding: 12px;
@@ -285,7 +285,13 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .chip.rund { min-width: 40px; min-height: 40px; padding: 4px; }
 .varning { margin: 0; padding: 10px 14px; border-radius: 10px; font-size: 0.9rem; background: rgba(250, 204, 21, 0.18); border-left: 4px solid var(--gul); }
 .dagval { display: grid; gap: 6px; }
-.dagval-rad { display: grid; grid-template-columns: 5.5em repeat(3, 1fr); align-items: center; gap: 6px; }
+.dagval-rad { display: grid; grid-template-columns: 6em repeat(2, 1fr); align-items: center; gap: 6px; }
+.dagval-rad.rubriker span { font-size: 0.8rem; font-weight: 700; color: var(--text-svag); text-align: center; text-transform: uppercase; }
+.annat { display: grid; gap: 10px; }
+.kryss { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--kant); border-radius: var(--radie); background: var(--bakgrund); cursor: pointer; }
+.kryss input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--gron); }
+.kryss span { display: grid; gap: 2px; }
+.kryss small { color: var(--text-svag); font-size: 0.85rem; }
 .dagval-rad > span { font-weight: 600; font-size: 0.9rem; }
 .dagval-rad .chip { padding: 8px 4px; }
 
@@ -293,7 +299,7 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .rubrik-rad { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 .veckoschema { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .veckoschema li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 10px; background: var(--bakgrund); border: 1px solid var(--kant); }
-.veckoschema .mal { display: inline-block; min-width: 4.2em; font-size: 0.8rem; font-weight: 700; color: var(--text-svag); text-transform: uppercase; }
+.veckoschema .mal { display: inline-block; min-width: 4.9em; font-size: 0.8rem; font-weight: 700; color: var(--text-svag); text-transform: uppercase; }
 .svag { color: var(--text-svag); }
 .receptlista { display: grid; gap: 14px; }
 @media (min-width: 720px) { .receptlista { grid-template-columns: 1fr 1fr; align-items: start; } }

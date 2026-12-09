@@ -5,7 +5,7 @@ export const PROFILER = ["Student", "Bor själv", "Annat"] as const;
 export const KOST = ["Vardaglig", "Vegan", "Proteinmaxxare"] as const;
 export type Kost = (typeof KOST)[number];
 // Nya testet (9 dec 2026). Allergier sparas aldrig på väntelistan.
-export const ATA_IDS = ["allt", "vegetariskt", "vegan", "pescetarian"] as const;
+export const ATA_IDS = ["allt", "vegetariskt", "vegan", "pescetarian", "annat"] as const;
 export const VIKTIGAST_IDS = ["proteinmaxxare", "snabbt", "mattande", "mycketgront"] as const;
 export const STIL_IDS = ["klassiskt", "snabbt", "trendigt", "mealprep", "studenthack", "varldens"] as const;
 

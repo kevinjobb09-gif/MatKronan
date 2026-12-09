@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { ALLA_RECEPT } from "./recept/index.ts";
 import { kontrollera } from "./recept/kontroll.ts";
 import { arProteinmaxxare, receptAllergener, receptKost } from "./naring.ts";
-import { STANDARDVAL, bytesForslag, gorVecka, type Val } from "./vecka.ts";
+import { STANDARDVAL, bytesForslag, gorVecka, sokUndvik, type Val } from "./vecka.ts";
+import { VAROR } from "./varor.ts";
 
 const val = (v: Partial<Val>): Val => ({ ...STANDARDVAL, ...v });
 
@@ -26,6 +27,7 @@ test("antal rätter följs och portionerna räcker högst 4 måltider", () => {
   for (const r of v.rader) assert.ok(r.portioner >= 1 && r.portioner <= 4 && r.portioner <= r.recept.matlador);
   const maltider = v.rader.reduce((s, r) => s + r.portioner, 0);
   assert.equal(maltider + v.fria, 14);
+  assert.ok(v.fria <= 2);
 });
 
 test("vegan och vegetariskt ger bara rätt kost", () => {
@@ -64,14 +66,62 @@ test("utan airfryer används inga airfryer-recept utan alternativ", () => {
   }
 });
 
-test("frukostdagar får frukost", () => {
-  const luncher = ["frukost", "frukost", "lunch", "lunch", "ingen", "lunch", "lunch"] as Val["luncher"];
-  const v = gorVecka(ALLA_RECEPT, val({ luncher }), true);
-  if (v.frukostar.length) {
-    assert.equal(v.schema[0].lunch.typ, "frukost");
-    assert.equal(v.schema[1].lunch.typ, "frukost");
-  }
+test("frukost och lunch samma dag går, och dagar utan lunch får ingen lunch", () => {
+  const dagar = [
+    { frukost: true, lunch: true },
+    { frukost: true, lunch: false },
+    { frukost: false, lunch: true },
+    { frukost: false, lunch: true },
+    { frukost: false, lunch: false },
+    { frukost: false, lunch: true },
+    { frukost: false, lunch: true },
+  ];
+  const v = gorVecka(ALLA_RECEPT, val({ dagar }), true);
+  assert.equal(v.schema[0].frukost?.typ, "frukost");
+  assert.notEqual(v.schema[0].lunch.typ, "ingen");
+  assert.equal(v.schema[1].frukost?.typ, "frukost");
+  assert.equal(v.schema[1].lunch.typ, "ingen");
+  assert.equal(v.schema[2].frukost, null);
   assert.equal(v.schema[4].lunch.typ, "ingen");
+});
+
+test("brunch ger 1 ½ portion per gång", () => {
+  const dagar = Array.from({ length: 7 }, () => ({ frukost: true, lunch: false }));
+  const v = gorVecka(ALLA_RECEPT, val({ dagar, frukostStorlek: "brunch" }), true);
+  assert.ok(v.frukostar.length > 0);
+  for (const f of v.frukostar) assert.equal(f.perGang, 1.5);
+});
+
+test("samma rätt högst en gång per dag", () => {
+  for (let f = 1; f <= 8; f++) {
+    for (const antalRatter of [1, 2, 3, 4]) {
+      const v = gorVecka(ALLA_RECEPT, val({ frO: f, antalRatter, enGangPerDag: true }), true);
+      for (const d of v.schema) {
+        if (d.lunch.typ === "ratt" && d.middag.typ === "ratt") assert.notEqual(d.lunch.id, d.middag.id);
+      }
+      // Portionerna stämmer med schemat.
+      for (const r of v.rader) {
+        const ggr = v.schema.flatMap((d) => [d.lunch, d.middag]).filter((c) => c.typ === "ratt" && c.id === r.recept.id).length;
+        assert.equal(ggr, r.portioner);
+      }
+    }
+  }
+});
+
+test("egen ordning följs", () => {
+  const forst = gorVecka(ALLA_RECEPT, val({ frO: 4 }), true);
+  const ids = forst.rader.map((r) => r.recept.id);
+  const omvand = [...ids].reverse();
+  const sen = gorVecka(ALLA_RECEPT, val({ frO: 4, ordning: omvand }), true);
+  assert.deepEqual(sen.rader.map((r) => r.recept.id), omvand);
+  const c = sen.schema[0].lunch;
+  assert.ok(c.typ === "ratt" && c.id === omvand[0]);
+});
+
+test("Annat: det man skriver blir varor att ta bort", () => {
+  assert.ok(sokUndvik("fläsk", VAROR).some((g) => g.ids.includes("bacon")));
+  assert.ok(sokUndvik("champ", VAROR).some((g) => g.ids.includes("champinjoner")));
+  assert.deepEqual(sokUndvik("x", VAROR), []);
 });
 
 test("inköpslistan har minst en förpackning per vara", () => {
@@ -105,4 +155,10 @@ test("vitlöksklyftor blir hela vitlökar i inköpslistan", () => {
   const k = gorVecka([r], val({ antalRatter: 1, utrustning: ["spis", "ugn", "mikro", "vattenkokare", "airfryer", "mixer"] }), true).rader[0];
   const rad = inkopslista([{ ...k, portioner: 4 }]).varor.find((x) => x.vara.id === "vitlok");
   assert.ok(rad && rad.forpackningar <= 2);
+});
+
+test("Annat räknas som allt möjligt (kött är tillåtet)", () => {
+  const v = gorVecka(ALLA_RECEPT, val({ ata: "annat", antalRatter: 7, undvik: ["bacon", "blandfars"] }), true);
+  assert.ok(v.antalMojliga > 40);
+  for (const r of v.rader) assert.ok(!r.recept.ingredienser.some((i) => i.vara === "bacon" || i.vara === "blandfars"));
 });

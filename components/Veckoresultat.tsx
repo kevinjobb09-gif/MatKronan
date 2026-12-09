@@ -86,14 +86,20 @@ function Receptkort({
   last,
   onLas,
   onByt,
+  onUpp,
+  onNer,
 }: {
   rad: Planrad;
   nr?: number;
   last?: boolean;
   onLas?: () => void;
   onByt?: () => void;
+  onUpp?: () => void;
+  onNer?: () => void;
 }) {
   const r = rad.recept;
+  // Huvudrätter lagas i en omgång för alla portioner. Frukost görs en gång i taget.
+  const faktor = rad.perGang ?? rad.portioner;
   const n = rad.naring;
   const prot = arProteinmaxxare(r);
   const allerg = receptAllergener(r);
@@ -121,13 +127,27 @@ function Receptkort({
           ⏱️ {r.aktivMin} min aktivt · {r.totalMin} min totalt
           {r.utrustning.length > 0 && <> · {r.utrustning.map(utrNamn).join(", ")}</>}
           {" · "}
-          {rad.portioner === 1 ? "1 portion" : `${rad.portioner} portioner (matlådor)`}
+          {rad.perGang
+            ? `${rad.portioner} ${rad.portioner === 1 ? "frukost" : "frukostar"}${rad.perGang > 1 ? " (brunch: 1 ½ portion)" : ""}`
+            : rad.portioner === 1
+              ? "1 portion"
+              : `${rad.portioner} portioner (matlådor)`}
         </p>
         {rad.alternativText.map((t) => (
           <p key={t} className="tips-rad">💡 {t}</p>
         ))}
         {(onLas || onByt) && (
           <div className="recept-knappar">
+            {onUpp && (
+              <button type="button" className="chip" aria-label={`Flytta ${r.namn} tidigare i veckan`} onClick={onUpp}>
+                ↑
+              </button>
+            )}
+            {onNer && (
+              <button type="button" className="chip" aria-label={`Flytta ${r.namn} senare i veckan`} onClick={onNer}>
+                ↓
+              </button>
+            )}
             {onLas && (
               <button type="button" className="chip" aria-pressed={last} onClick={onLas}>
                 {last ? "🔒 Låst" : "🔓 Lås"}
@@ -145,19 +165,26 @@ function Receptkort({
       <details className="recept-detalj">
         <summary>Visa receptet</summary>
         {r.status !== "provlagat" && <p className="ej-provlagat">Receptet är inte provlagat än.</p>}
-        <h5>Ingredienser {rad.portioner > 1 && <small>för {rad.portioner} portioner</small>}</h5>
+        <h5>
+          Ingredienser{" "}
+          {rad.perGang ? (
+            <small>per gång{rad.perGang > 1 ? " (1 ½ portion)" : ""}</small>
+          ) : (
+            rad.portioner > 1 && <small>för {rad.portioner} portioner</small>
+          )}
+        </h5>
         <ul className="ingredienser">
           {r.ingredienser.map((i, k) => (
             <li key={k}>
               {i.vara === "vitlok" && i.enhet === "st" ? (
                 <>
-                  <span>{mangdText(i.mangd, "st", rad.portioner).replace(" st", "")}</span>{" "}
-                  {i.mangd * rad.portioner > 1 ? "vitlöksklyftor" : "vitlöksklyfta"}
+                  <span>{mangdText(i.mangd, "st", faktor).replace(" st", "")}</span>{" "}
+                  {i.mangd * faktor > 1 ? "vitlöksklyftor" : "vitlöksklyfta"}
                   {i.not && i.not.replace(/^klyftor?,?\s*/, "") && <>, {i.not.replace(/^klyftor?,?\s*/, "")}</>}
                 </>
               ) : (
                 <>
-                  <span>{mangdText(i.mangd, i.enhet, rad.portioner)}</span> {VARA[i.vara]?.namn.toLowerCase()}
+                  <span>{mangdText(i.mangd, i.enhet, faktor)}</span> {VARA[i.vara]?.namn.toLowerCase()}
                   {i.not && <>, {i.not}</>}
                 </>
               )}
@@ -166,7 +193,7 @@ function Receptkort({
           ))}
         </ul>
         <h5>Gör så här</h5>
-        {rad.portioner > 1 && (
+        {faktor > 1 && (
           <p className="liten">Laga hela mängden på en gång. Står det en mängd i stegen gäller den 1 portion.</p>
         )}
         <ol className="steglista">
@@ -244,6 +271,14 @@ export default function Veckoresultat({ allergier, onAndra }: { allergier: Aller
     setBortvalda((b) => [...b, id]);
     setFro((f) => f + 1);
   }
+  function flytta(id: string, steg: -1 | 1) {
+    const ids = vecka.rader.map((r) => r.recept.id);
+    const i = ids.indexOf(id);
+    const j = i + steg;
+    if (i < 0 || j < 0 || j >= ids.length) return;
+    [ids[i], ids[j]] = [ids[j], ids[i]];
+    setPlan({ ordning: ids });
+  }
   function las(id: string) {
     setLast((l) => (l.includes(id) ? l.filter((x) => x !== id) : [...l, id]));
   }
@@ -284,6 +319,11 @@ export default function Veckoresultat({ allergier, onAndra }: { allergier: Aller
               {vecka.schema.map((d) => (
                 <li key={d.dag}>
                   <strong>{DAGAR[d.dag]}</strong>
+                  {d.frukost && (
+                    <div>
+                      <span className="mal">Frukost</span> {cellText(d.frukost, namn)}
+                    </div>
+                  )}
                   <div>
                     <span className="mal">Lunch</span> {cellText(d.lunch, namn)}
                   </div>
@@ -293,10 +333,23 @@ export default function Veckoresultat({ allergier, onAndra }: { allergier: Aller
                 </li>
               ))}
             </ol>
-            <p className="liten">🍳 = laga · 📦 = matlåda från samma rätt · — = du äter någon annanstans.</p>
+            <p className="liten">
+              🍳 = laga · 📦 = matlåda från samma rätt · — = du äter någon annanstans. Ändra ordningen med ↑ ↓ på
+              recepten nedan.
+            </p>
+            <label className="kryss">
+              <input
+                type="checkbox"
+                checked={plan.enGangPerDag}
+                onChange={(e) => setPlan({ enGangPerDag: e.target.checked })}
+              />
+              <span>
+                <strong>Samma rätt högst en gång per dag</strong>
+              </span>
+            </label>
             {vecka.fria > 0 && (
               <p className="liten">
-                {vecka.fria} måltider är fria: ät rester, något enkelt, eller välj fler rätter eller fler matlådor.
+                {vecka.fria === 1 ? "1 måltid är fri" : `${vecka.fria} måltider är fria`}: ät rester, något enkelt, eller välj fler rätter eller fler matlådor.
               </p>
             )}
           </div>
@@ -305,11 +358,13 @@ export default function Veckoresultat({ allergier, onAndra }: { allergier: Aller
             <h3>Veckans recept</h3>
             <p className="liten">Allt är räknat för en person. Lås ett recept du gillar så står det kvar när du byter.</p>
             <div className="receptlista">
-              {vecka.rader.map((r) => (
+              {vecka.rader.map((r, i) => (
                 <Receptkort
                   key={r.recept.id}
                   rad={r}
                   nr={nr[r.recept.id]}
+                  onUpp={i > 0 ? () => flytta(r.recept.id, -1) : undefined}
+                  onNer={i < vecka.rader.length - 1 ? () => flytta(r.recept.id, 1) : undefined}
                   last={last.includes(r.recept.id)}
                   onLas={() => las(r.recept.id)}
                   onByt={() => byt(r.recept.id)}

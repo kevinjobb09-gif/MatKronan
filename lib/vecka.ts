@@ -10,6 +10,7 @@ export const ATA = [
   { id: "vegetariskt", namn: "Vegetariskt", ikon: "🥚", text: "Inget kött eller fisk" },
   { id: "vegan", namn: "Vegan", ikon: "🥗", text: "Helt växtbaserat" },
   { id: "pescetarian", namn: "Pescetarian", ikon: "🐟", text: "Fisk men inget kött" },
+  { id: "annat", namn: "Annat", ikon: "✏️", text: "Skriv själv vad du inte äter" },
 ] as const;
 export type Ata = (typeof ATA)[number]["id"];
 
@@ -21,7 +22,8 @@ export const VIKTIGAST = [
 ] as const;
 export type Viktigast = (typeof VIKTIGAST)[number]["id"];
 
-export type LunchVal = "lunch" | "frukost" | "ingen";
+/** Vilka måltider man vill ha förslag på mitt på dagen. Middag finns alltid. */
+export type Dagval = { frukost: boolean; lunch: boolean };
 export const DAGAR = ["Måndag", "Tisdag", "Onsdag", "Torsdag", "Fredag", "Lördag", "Söndag"] as const;
 
 export type Val = {
@@ -36,8 +38,14 @@ export type Val = {
   totalMax: number | null;
   utrustning: Utrustning[];
   antalRatter: number;
-  /** Vad som händer med lunchen varje dag (måndag först). Middag finns alltid. */
-  luncher: LunchVal[];
+  /** Frukost och/eller lunch varje dag (måndag först). Middag finns alltid. */
+  dagar: Dagval[];
+  /** Liten frukost = 1 portion, brunch = 1 ½ portion. */
+  frukostStorlek: "liten" | "brunch";
+  /** Samma rätt högst en gång per dag (inte lunch och middag samma dag). */
+  enGangPerDag: boolean;
+  /** Användarens egen ordning på rätterna (recept-id). */
+  ordning: string[];
   /** Max antal måltider en rätt får räcka till (1–4). */
   maxPerRatt: number;
   /** Varor man inte vill ha. */
@@ -61,7 +69,10 @@ export const STANDARDVAL: Val = {
   totalMax: null,
   utrustning: ["spis", "ugn", "mikro", "vattenkokare"],
   antalRatter: 4,
-  luncher: ["lunch", "lunch", "lunch", "lunch", "lunch", "lunch", "lunch"],
+  dagar: Array.from({ length: 7 }, () => ({ frukost: false, lunch: true })),
+  frukostStorlek: "liten",
+  enGangPerDag: true,
+  ordning: [],
   maxPerRatt: 4,
   undvik: [],
   byten: {},
@@ -102,7 +113,7 @@ export function medByten(r: Recept, byten: Record<string, string>): Recept {
 
 function kostOk(r: Recept, ata: Ata): boolean {
   const k = receptKost(r);
-  if (ata === "allt") return true;
+  if (ata === "allt" || ata === "annat") return true;
   if (ata === "vegan") return k === "vegan";
   if (ata === "vegetariskt") return k === "vegan" || k === "vegetarisk";
   return k !== "kott"; // pescetarian
@@ -214,29 +225,35 @@ export function valjRatter(kand: Kandidat[], val: Val): Kandidat[] {
 
 // ---------- Schema och portioner ----------
 
-export type Slot = { dag: number; typ: "lunch" | "middag" | "frukost" };
-export type SchemaRad = { dag: number; lunch: Cell; middag: Cell };
+export type Slot = { dag: number; typ: "lunch" | "middag" };
 export type Cell =
   | { typ: "ratt"; id: string; laga: boolean }
   | { typ: "frukost"; id: string }
   | { typ: "fri" }
   | { typ: "ingen" };
+export type SchemaRad = { dag: number; frukost: Cell | null; lunch: Cell; middag: Cell };
 
-export type Planrad = Kandidat & { portioner: number };
+/** portioner = hur många gånger rätten äts. perGang = portioner per gång (brunch 1 ½). */
+export type Planrad = Kandidat & { portioner: number; perGang?: number };
 
-export function fordela(ratter: Kandidat[], val: Val): { rader: Planrad[]; fria: number; slots: Slot[] } {
+export function slotsFor(val: Val): Slot[] {
   const slots: Slot[] = [];
   for (let d = 0; d < 7; d++) {
-    if (val.luncher[d] === "lunch") slots.push({ dag: d, typ: "lunch" });
+    if (val.dagar[d]?.lunch) slots.push({ dag: d, typ: "lunch" });
     slots.push({ dag: d, typ: "middag" });
   }
+  return slots;
+}
+
+/** Hur många måltider varje rätt ska räcka till (fyller veckan så långt det går). */
+export function fordela(ratter: Kandidat[], val: Val, antalSlots: number): number[] {
   const tak = ratter.map((r) => Math.max(1, Math.min(r.recept.matlador, val.maxPerRatt)));
   const port = ratter.map(() => 1);
-  let summa = port.reduce((s, x) => s + x, 0);
+  let summa = port.length;
   let andrad = true;
-  while (summa < slots.length && andrad) {
+  while (summa < antalSlots && andrad) {
     andrad = false;
-    for (let i = 0; i < port.length && summa < slots.length; i++) {
+    for (let i = 0; i < port.length && summa < antalSlots; i++) {
       if (port[i] < tak[i]) {
         port[i]++;
         summa++;
@@ -244,37 +261,36 @@ export function fordela(ratter: Kandidat[], val: Val): { rader: Planrad[]; fria:
       }
     }
   }
-  return {
-    rader: ratter.map((r, i) => ({ ...r, portioner: port[i] })),
-    fria: Math.max(0, slots.length - summa),
-    slots,
-  };
+  return port;
 }
 
-export function schema(rader: Planrad[], slots: Slot[], frukostar: Planrad[], val: Val): SchemaRad[] {
-  const ut: SchemaRad[] = DAGAR.map((_, dag) => ({
-    dag,
-    lunch: val.luncher[dag] === "ingen" ? { typ: "ingen" } : { typ: "fri" },
-    middag: { typ: "fri" },
-  }));
-  let s = 0;
-  for (const r of rader) {
-    for (let p = 0; p < r.portioner && s < slots.length; p++, s++) {
-      const slot = slots[s];
-      ut[slot.dag][slot.typ === "lunch" ? "lunch" : "middag"] = { typ: "ratt", id: r.recept.id, laga: p === 0 };
+/** Lägger ut rätterna i veckan i användarens ordning. Är enGangPerDag på hamnar
+ *  samma rätt aldrig på både lunch och middag samma dag; resten blir matlådor dagen efter. */
+export function placera(ratter: Kandidat[], mal: number[], slots: Slot[], val: Val) {
+  const kvar = [...mal];
+  const placerade = ratter.map(() => 0);
+  const celler: { slot: Slot; cell: Cell }[] = [];
+  for (const slot of slots) {
+    const idag = new Set(celler.filter((c) => c.slot.dag === slot.dag && c.cell.typ === "ratt").map((c) => (c.cell as { id: string }).id));
+    const i = ratter.findIndex((r, k) => kvar[k] > 0 && !(val.enGangPerDag && idag.has(r.recept.id)));
+    if (i < 0) {
+      celler.push({ slot, cell: { typ: "fri" } });
+      continue;
     }
+    celler.push({ slot, cell: { typ: "ratt", id: ratter[i].recept.id, laga: placerade[i] === 0 } });
+    kvar[i]--;
+    placerade[i]++;
   }
-  let f = 0;
-  for (let dag = 0; dag < 7; dag++) {
-    if (val.luncher[dag] !== "frukost" || !frukostar.length) continue;
-    // Gå runt bland frukostarna enligt hur många portioner var och en har.
-    while (f < frukostar.length && frukostar[f].portioner === 0) f++;
-    const fr = frukostar[Math.min(f, frukostar.length - 1)];
-    ut[dag].lunch = { typ: "frukost", id: fr.recept.id };
-    fr.portioner--;
-    if (fr.portioner === 0) f++;
-  }
-  return ut;
+  return { celler, placerade };
+}
+
+/** Sorterar rätterna efter användarens ordning (nya rätter hamnar sist). */
+export function sortera<T extends { recept: { id: string } }>(lista: T[], ordning: string[]): T[] {
+  const plats = (id: string) => {
+    const i = ordning.indexOf(id);
+    return i < 0 ? Number.MAX_SAFE_INTEGER : i;
+  };
+  return lista.map((x, i) => ({ x, i })).sort((a, b) => plats(a.x.recept.id) - plats(b.x.recept.id) || a.i - b.i).map((y) => y.x);
 }
 
 // ---------- Inköpslista ----------
@@ -334,10 +350,20 @@ export type Vecka = {
 
 export function gorVecka(alla: Recept[], val: Val, visaUtkast: boolean): Vecka {
   const kand = kandidater(alla, val, "huvud", visaUtkast);
-  const ratter = valjRatter(kand, val);
-  const { rader, fria, slots } = fordela(ratter, val);
+  const ratter = sortera(valjRatter(kand, val), val.ordning);
+  const slots = slotsFor(val);
+  const { celler, placerade } = placera(ratter, fordela(ratter, val, slots.length), slots, val);
+  const rader: Planrad[] = ratter.map((r, i) => ({ ...r, portioner: placerade[i] })).filter((r) => r.portioner > 0);
 
-  const frukostDagar = val.luncher.filter((l) => l === "frukost").length;
+  const sch: SchemaRad[] = DAGAR.map((_, dag) => ({
+    dag,
+    frukost: null,
+    lunch: val.dagar[dag]?.lunch ? { typ: "fri" } : { typ: "ingen" },
+    middag: { typ: "fri" },
+  }));
+  for (const { slot, cell } of celler) sch[slot.dag][slot.typ] = cell;
+
+  const frukostDagar = val.dagar.filter((d) => d.frukost).length;
   let frukostar: Planrad[] = [];
   if (frukostDagar) {
     const fk = kandidater(alla, { ...val, behall: [], bortvalda: [] }, "frukost", visaUtkast);
@@ -349,20 +375,66 @@ export function gorVecka(alla: Recept[], val: Val, visaUtkast: boolean): Vecka {
       if (!k) break;
       valda.push(k);
     }
+    const perGang = val.frukostStorlek === "brunch" ? 1.5 : 1;
     frukostar = valda.map((k, i) => ({
       ...k,
+      perGang,
       portioner: Math.floor(frukostDagar / valda.length) + (i < frukostDagar % valda.length ? 1 : 0),
     }));
+    // Varannan frukost, så att det inte blir samma flera dagar i rad.
+    const kvar = frukostar.map((f) => f.portioner);
+    let f = 0;
+    for (let dag = 0; dag < 7; dag++) {
+      if (!val.dagar[dag]?.frukost || !frukostar.length) continue;
+      let forsok = 0;
+      while (kvar[f % frukostar.length] === 0 && forsok++ < frukostar.length) f++;
+      const k = f % frukostar.length;
+      sch[dag].frukost = { typ: "frukost", id: frukostar[k].recept.id };
+      kvar[k]--;
+      f++;
+    }
   }
-  const sch = schema(rader, slots, frukostar.map((f) => ({ ...f })), val);
+
+  // Inköpslistan räknar portioner gånger storlek (brunch = 1 ½ portion per gång).
+  const inkopRader = [...rader, ...frukostar.map((f) => ({ ...f, portioner: f.portioner * (f.perGang ?? 1) }))];
   return {
     rader,
     frukostar,
     schema: sch,
-    fria,
-    inkop: inkopslista([...rader, ...frukostar]),
+    fria: celler.filter((c) => c.cell.typ === "fri").length,
+    inkop: inkopslista(inkopRader),
     antalMojliga: kand.length,
   };
+}
+
+// ---------- "Annat": vad man inte äter, skrivet själv ----------
+
+const GRUPPER: { ord: string[]; namn: string; ids: (v: Vara) => boolean }[] = [
+  { ord: ["fläsk", "gris", "griskött", "halal", "kosher"], namn: "Inget fläskkött", ids: (v) => ["bacon", "blandfars"].includes(v.id) },
+  { ord: ["kött", "rött kött"], namn: "Inget kött", ids: (v) => v.kost === "kott" },
+  { ord: ["nöt", "nötkött", "biff"], namn: "Inget nötkött", ids: (v) => ["notfars", "blandfars"].includes(v.id) },
+  { ord: ["kyckling", "fågel"], namn: "Ingen kyckling", ids: (v) => v.id.startsWith("kyckling") },
+  { ord: ["fisk", "skaldjur"], namn: "Ingen fisk eller skaldjur", ids: (v) => v.kost === "fisk" },
+  { ord: ["mejeri", "mjölk", "ost"], namn: "Inga mejerivaror", ids: (v) => v.allergener.includes("mjolk") },
+  { ord: ["stark", "starkt", "chili"], namn: "Inget starkt", ids: (v) => /chili|sriracha|jalape/i.test(v.namn) },
+];
+
+/** Förslag på varor att ta bort utifrån det man skriver. Texten sparas aldrig. */
+export function sokUndvik(text: string, varor: Vara[]): { namn: string; ids: string[] }[] {
+  const t = text.trim().toLowerCase();
+  if (t.length < 2) return [];
+  const ut: { namn: string; ids: string[] }[] = [];
+  for (const g of GRUPPER) {
+    if (g.ord.some((o) => o.startsWith(t) || t.includes(o))) {
+      const ids = varor.filter(g.ids).map((v) => v.id);
+      if (ids.length) ut.push({ namn: g.namn, ids });
+    }
+  }
+  for (const v of varor) {
+    if (v.basvara) continue;
+    if (v.namn.toLowerCase().includes(t)) ut.push({ namn: v.namn, ids: [v.id] });
+  }
+  return ut.slice(0, 8);
 }
 
 /** Antal recept per kombination (för täckningsrapporten). */
