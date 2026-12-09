@@ -1,6 +1,8 @@
 // Cookiefri besöksräkning. Inga cookies, ingen lagring i webbläsaren, ingen
 // IP-adress och inget id per person sparas. Bara sammanräkningsbara rader.
 
+import { ALLERGENER } from "./varor.ts";
+
 export const HANDELSER = [
   "visning", // sidan laddades
   "test_start", // första valet i testet
@@ -8,7 +10,11 @@ export const HANDELSER = [
   "anmalan_test", // skrev upp sig direkt i testet
   "anmalan_lista", // skrev upp sig i väntelistan längre ner
   "dela", // tryckte på dela-knappen efter anmälan
+  "allergi", // valde en allergi i testet. Sparas BARA med dag + allergen (se nedan).
 ] as const;
+
+/** Allergener som får räknas (samma id som i lib/varor.ts). */
+export const ALLERGI_VARDEN: readonly string[] = ALLERGENER.map((a) => a.id);
 export type Handelse = (typeof HANDELSER)[number];
 
 export type BesokRad = {
@@ -17,7 +23,11 @@ export type BesokRad = {
   medium: string | null;
   kampanj: string | null;
   hanvisning: string | null;
-  enhet: "mobil" | "dator";
+  enhet: "mobil" | "dator" | null;
+  /** Bara för "allergi": vilken allergen. */
+  varde?: string;
+  /** Sätts till null för "allergi" så att inte ens timmen sparas. */
+  timme?: null;
 };
 
 const EGNA_DOMANER = ["matkronan.se", "localhost", "127.0.0.1"];
@@ -57,6 +67,12 @@ export function kontrolleraBesok(body: unknown, userAgent: string | null): Besok
   if (!body || typeof body !== "object") return null;
   const b = body as Record<string, unknown>;
   if (typeof b.h !== "string" || !(HANDELSER as readonly string[]).includes(b.h)) return null;
+  if (b.h === "allergi") {
+    // Allergier är hälsodata. Raden får inte gå att koppla till något annat:
+    // ingen källa, ingen hänvisning, ingen enhet, ingen timme – bara dag + allergen.
+    if (typeof b.v !== "string" || !ALLERGI_VARDEN.includes(b.v)) return null;
+    return { handelse: "allergi", varde: b.v, kalla: null, medium: null, kampanj: null, hanvisning: null, enhet: null, timme: null };
+  }
   return {
     handelse: b.h as Handelse,
     kalla: rensaTagg(b.k),

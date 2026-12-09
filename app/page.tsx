@@ -33,7 +33,7 @@ const funktioner = [
 const fragor = [
   {
     f: "Vad kostar det?",
-    s: "Just nu är allt gratis: testet, exempelveckan och väntelistan. Planen är att MatKronan ska vara gratis ett bra tag framöver. Om något någon gång skulle kosta pengar säger vi det tydligt i förväg, och du betalar aldrig något utan att själv välja det.",
+    s: "Just nu är allt gratis: testet, veckan med recept och väntelistan. Planen är att MatKronan ska vara gratis ett bra tag framöver. Om något någon gång skulle kosta pengar säger vi det tydligt i förväg, och du betalar aldrig något utan att själv välja det.",
   },
   {
     f: "Är priserna exakta?",
@@ -99,7 +99,7 @@ export default function Hem() {
 
       <section id="testa" className="wrap sektion">
         <h2>Testa MatKronan</h2>
-        <p className="under">Tre snabba val, så ser du hur din månad delas upp och hur en vecka kan se ut.</p>
+        <p className="under">Nio snabba frågor (hoppa över det du vill), så får du en vecka med recept och inköpslista för en person.</p>
         <Testa />
       </section>
 
@@ -119,7 +119,7 @@ export default function Hem() {
         <h2>Bli först att testa</h2>
         <p className="under">
           Lämna din mejladress så hör vi av oss när MatKronan öppnar. Svaren om butik, mat och
-          budget hjälper oss att bygga rätt sak först.
+          budget hjälper oss att bygga rätt sak först. Allergier sparas aldrig.
         </p>
         <Vantelista />
       </section>

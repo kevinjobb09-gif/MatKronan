@@ -12,10 +12,16 @@ select
   round(100.0 * count(*) filter (where handelse in ('anmalan_test','anmalan_lista'))
         / nullif(count(*) filter (where handelse = 'visning'), 0), 1) as procent_anmalda
 from public.besok
-where dag >= current_date - 28
+where dag >= current_date - 28 and handelse <> 'allergi'
 group by 1, 2
 order by 1 desc, besok desc;
 
 -- Väntelistan per vecka och matval (ingen mejladress visas):
 -- select date_trunc('week', created_at)::date as vecka, coalesce(kost,'-') as kost, count(*)
 -- from public.waitlist group by 1, 2 order by 1 desc, 3 desc;
+
+-- Allergier i testet, senaste 4 veckorna. Visas bara när minst 5 har valt samma.
+-- select case when count(*) >= 5 then varde else 'färre än 5' end as allergi,
+--        case when count(*) >= 5 then count(*) end as antal
+-- from public.besok where handelse = 'allergi' and dag >= current_date - 28
+-- group by varde order by 2 desc nulls last;

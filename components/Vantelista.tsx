@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { PROFILER, type Kost } from "@/lib/waitlist";
+import { PROFILER } from "@/lib/waitlist";
 import { rakna } from "./Matning";
-import { BUTIKSKORT, KOSTKORT } from "./Testa";
-import { useVal } from "./Val";
+import { ATAKORT, BUTIKSKORT } from "./Testa";
+import { kostFranPlan, useVal } from "./Val";
 import Valkort from "./Valkort";
 
 type Status = "redo" | "skickar" | "fel";
@@ -20,7 +20,7 @@ const DELA_TEXT = "MatKronan gör matbudgeten åt dig som bor själv. Testa din 
 
 /** Skickar anmälan. Delas av snabbformuläret i testet och väntelistan. */
 function useAnmalan(plats: "test" | "lista") {
-  const { budget, budgetAndrad, kost, kedja, setAnmald } = useVal();
+  const { budget, budgetAndrad, plan, planAndrad, kedja, setAnmald } = useVal();
   const [status, setStatus] = useState<Status>("redo");
   const [fel, setFel] = useState("");
 
@@ -37,7 +37,16 @@ function useAnmalan(plats: "test" | "lista") {
           email: f.get("email"),
           kedja,
           profil,
-          kost,
+          // Bara val man faktiskt gjort skickas. Allergier skickas aldrig.
+          ...(planAndrad
+            ? {
+                kost: kostFranPlan(plan),
+                ata: plan.ata,
+                viktigast: plan.viktigast,
+                stil: plan.stilar,
+                antal_ratter: plan.antalRatter,
+              }
+            : {}),
           manadsbudget: budgetAndrad ? budget : null,
           samtycke: f.get("samtycke") === "on",
           webbplats: f.get("webbplats") || "",
@@ -136,7 +145,7 @@ export function SnabbAnmalan() {
 }
 
 export default function Vantelista() {
-  const { budget, budgetAndrad, kost, setKost, kedja, setKedja, anmald } = useVal();
+  const { budget, budgetAndrad, plan, planAndrad, setPlan, kedja, setKedja, anmald } = useVal();
   const [profil, setProfil] = useState<string | null>(null);
   const { status, fel, skicka } = useAnmalan("lista");
 
@@ -160,9 +169,9 @@ export default function Vantelista() {
       <Valkort
         namn="kost-lista"
         rubrik={<>Hur vill du äta? <small>(valfritt)</small></>}
-        alternativ={KOSTKORT}
-        valt={kost}
-        onVal={(v) => setKost(v as Kost)}
+        alternativ={ATAKORT}
+        valt={planAndrad ? plan.ata : null}
+        onVal={(v) => setPlan({ ata: v as typeof plan.ata })}
         kompakt
       />
       <Valkort

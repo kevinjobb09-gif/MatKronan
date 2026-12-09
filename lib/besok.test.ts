@@ -43,3 +43,18 @@ test("besök kontrolleras", () => {
   assert.equal(kontrolleraBesok({ h: "hack" }, DATOR), null);
   assert.equal(kontrolleraBesok(null, DATOR), null);
 });
+
+test("allergi sparas bara som dag + allergen", () => {
+  assert.deepEqual(kontrolleraBesok({ h: "allergi", v: "gluten", k: "tiktok", r: "https://tiktok.com" }, MOBIL), {
+    handelse: "allergi",
+    varde: "gluten",
+    kalla: null,
+    medium: null,
+    kampanj: null,
+    hanvisning: null,
+    enhet: null,
+    timme: null,
+  });
+  assert.equal(kontrolleraBesok({ h: "allergi", v: "nagot-annat" }, MOBIL), null);
+  assert.equal(kontrolleraBesok({ h: "allergi" }, MOBIL), null);
+});
