@@ -338,3 +338,6 @@ input[type="range"] { width: 100%; accent-color: var(--gron); }
 .inkop small { color: var(--text-svag); font-size: 0.8rem; }
 .inkop-knappar { display: flex; gap: 12px; align-items: flex-start; font-size: 0.85rem; }
 .bytesval { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding-left: 28px; }
+
+/* Gul ruta som bara syns i förhandsvisningar (aldrig på matkronan.se) */
+.forhand { margin: 0; padding: 10px 16px; background: var(--gul); color: #1c1917; font-size: 0.9rem; font-weight: 600; text-align: center; }

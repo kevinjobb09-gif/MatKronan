@@ -80,6 +80,12 @@ export default function Hem() {
       dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
     />
     <main>
+      {process.env.NEXT_PUBLIC_VISA_UTKAST === "1" && (
+        <p className="forhand" role="note">
+          Förhandsvisning: recepten här är utkast och syns inte på matkronan.se än.
+          Skriv inte upp dig på väntelistan här, den sparar på riktigt.
+        </p>
+      )}
       <header className="hero">
         <div className="wrap">
           <p className="logo">Mat<span>Kronan</span></p>
