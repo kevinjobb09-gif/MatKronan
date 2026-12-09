@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { kontrollera } from "@/lib/waitlist";
+import { NYA_FALT, kontrollera } from "@/lib/waitlist";
 import { supabaseServer } from "@/lib/supabase";
 
 export async function POST(req: Request) {
@@ -32,11 +32,12 @@ export async function POST(req: Request) {
   }
 
   let { error } = await db.from("waitlist").insert(r.rad);
-  // PGRST204 = kolumnen finns inte. Om kolumnen "kost" inte lagts till i
-  // Supabase än sparar vi raden utan matvalet hellre än att visa ett fel.
+  // PGRST204 = en kolumn finns inte. Om de nya kolumnerna (kost, ata, ...) inte
+  // lagts till i Supabase än sparar vi raden utan dem hellre än att visa ett fel.
   if (error?.code === "PGRST204") {
-    const { kost: _kost, ...utanKost } = r.rad;
-    ({ error } = await db.from("waitlist").insert(utanKost));
+    const bas: Record<string, unknown> = { ...r.rad };
+    for (const f of NYA_FALT) delete bas[f];
+    ({ error } = await db.from("waitlist").insert(bas));
   }
   // 23505 = mejladressen finns redan. Svara ändå "ok" så att ingen kan
   // ta reda på vilka adresser som står på listan.

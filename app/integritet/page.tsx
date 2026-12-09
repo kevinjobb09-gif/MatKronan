@@ -17,7 +17,9 @@ export default function Integritet() {
       <p>
         När du skriver upp dig på väntelistan sparar vi din mejladress och, om du fyller i
         dem, vilken butik du handlar mest i, om du är student eller bor själv, hur du vill äta
-        (t.ex. vegan) och din ungefärliga matbudget. Vi sparar också när du gav ditt samtycke.
+        (t.ex. vegan), vad som är viktigast för dig (t.ex. mycket protein), vilken sorts recept
+        du gillar, hur många rätter du vill laga i veckan och din ungefärliga matbudget. Vi sparar
+        också när du gav ditt samtycke. Allergier sparas aldrig på väntelistan.
       </p>
 
       <h2>Varför</h2>
@@ -52,6 +54,16 @@ export default function Integritet() {
         (t.ex. TikTok), domännamnet på sidan du kom från, om du använder mobil eller dator, och
         datum och timme. Statistiken kopplas aldrig ihop med väntelistan. Laglig grund: vårt
         berättigade intresse av att förstå hur sidan används (artikel 6.1 f i GDPR).
+      </p>
+
+      <h2>Allergier i testet</h2>
+      <p>
+        Allergier är känsliga uppgifter (hälsodata), så vi sparar dem aldrig om dig. Valen i
+        testet stannar i din webbläsare och försvinner när du stänger sidan. När du går vidare från
+        allergisteget räknar vi bara anonymt att någon valt en viss allergi (t.ex. gluten), med
+        datum men utan tid, källa, enhet eller något annat som kan kopplas till dig eller till
+        väntelistan. Vi tittar bara på en allergi när minst fem personer har valt den, så att vi
+        vet vilka recept som behövs.
       </p>
 
       <h2>Dina rättigheter</h2>

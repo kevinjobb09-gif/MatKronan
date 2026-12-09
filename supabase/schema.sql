@@ -26,7 +26,7 @@ alter table public.waitlist add column if not exists kost text;
 create table if not exists public.besok (
   id bigint generated always as identity primary key,
   dag date not null default (now() at time zone 'Europe/Stockholm')::date,
-  timme smallint not null default extract(hour from now() at time zone 'Europe/Stockholm')::smallint,
+  timme smallint default extract(hour from now() at time zone 'Europe/Stockholm')::smallint,
   handelse text not null check (handelse in
     ('visning','test_start','exempelvecka','anmalan_test','anmalan_lista','dela')),
   kalla text check (char_length(kalla) <= 40),
@@ -38,3 +38,27 @@ create table if not exists public.besok (
 alter table public.besok enable row level security;
 grant select, insert on public.besok to service_role;
 create index if not exists besok_dag on public.besok (dag);
+
+-- 9 dec 2026: nya testet (receptplanen).
+-- 1) Väntelistan sparar ätstil, vad som är viktigast, receptstil och antal rätter.
+--    Allergier sparas ALDRIG på väntelistan.
+alter table public.waitlist add column if not exists ata text;
+alter table public.waitlist add column if not exists viktigast text[];
+alter table public.waitlist add column if not exists stil text[];
+alter table public.waitlist add column if not exists antal_ratter smallint;
+
+-- 2) Anonym allergiräkning: händelsen 'allergi' + kolumnen varde. Raderna har
+--    bara dag + allergen (timme, källa, enhet osv. är tomma). Visas bara när
+--    minst 5 har valt samma allergen.
+alter table public.besok add column if not exists varde text;
+alter table public.besok alter column timme drop not null;
+alter table public.besok drop constraint if exists besok_handelse_check;
+alter table public.besok add constraint besok_handelse_check check (handelse in
+  ('visning','test_start','exempelvecka','anmalan_test','anmalan_lista','dela','allergi'));
+alter table public.besok drop constraint if exists besok_varde_check;
+alter table public.besok add constraint besok_varde_check check (
+  (handelse = 'allergi' and varde in ('gluten','kraftdjur','agg','fisk','jordnotter','soja','mjolk',
+     'laktos','notter','selleri','senap','sesam','sulfiter','lupin','blotdjur')
+   and kalla is null and medium is null and kampanj is null and hanvisning is null
+   and enhet is null and timme is null)
+  or (handelse <> 'allergi' and varde is null));
