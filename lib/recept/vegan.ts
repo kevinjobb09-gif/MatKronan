@@ -34,7 +34,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Gör fyra portioner sås på en gång – den blir godare dagen efter."],
     forvaring: "Såsen håller 4 dagar i kylen eller 3 månader i frysen. Koka pastan färsk.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "chili-sin-carne-sojafars",
@@ -68,7 +68,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Ät som den är, med ris eller i en tortilla. Vill du ha mer protein, behåll den utan tillbehör."],
     forvaring: "4 dagar i kylen eller 3 månader i frysen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "artsoppa-vita-bonor",
@@ -101,7 +101,7 @@ export const VEGAN: Recept[] = [
       "Smaka av med salt och peppar. Servera med senap.",
     ],
     forvaring: "4 dagar i kylen eller 3 månader i frysen. Späd med lite vatten när du värmer.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "gronsaksgryta-kikartor-potatis",
@@ -135,7 +135,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Släng i en näve fryst spenat eller grönkål de sista minuterna för mer grönt."],
     forvaring: "4 dagar i kylen eller 3 månader i frysen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "rod-linsdal-spenat",
@@ -170,7 +170,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Servera med ris eller bröd om du vill ha den mer mättande."],
     forvaring: "4 dagar i kylen eller 3 månader i frysen. Tjocknar i kylen – späd med vatten när du värmer.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kikartscurry-kokos",
@@ -204,7 +204,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Resten av kokosmjölken kan frysas i en burk till nästa gång."],
     forvaring: "Curryn håller 4 dagar i kylen. Riset 3 dagar.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "tofu-teriyaki-ris",
@@ -240,7 +240,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Glutenfritt: använd en soja som är märkt glutenfri."],
     forvaring: "3 dagar i kylen. Tofun blir mjukare men smakar lika bra.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "krispig-tofu-airfryer-quinoa",
@@ -276,7 +276,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Tofun blir krispigast om du äter den direkt. I matlådan kan du köra den 3 min i airfryern igen."],
     forvaring: "3 dagar i kylen. Ha såsen i en egen burk.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "jordnotsnudlar-vattenkokare",
@@ -307,7 +307,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Lägg till tärnad tofu om du vill ha mer protein."],
     forvaring: "2 dagar i kylen. Ät kall eller värm 1–2 min i mikron med en skvätt vatten.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "burrito-bowl-svarta-bonor",
@@ -339,7 +339,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Mealprep: skär avokadon först när du ska äta, så blir den inte brun."],
     forvaring: "Ris och bönor håller 3 dagar i kylen. Salsa och avokado lägger du på samma dag.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "smorbonor-tomatsas",
@@ -372,7 +372,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Glutenfritt: ät med ris eller potatis i stället för bröd."],
     forvaring: "3 dagar i kylen (utan bröd).",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "krispiga-kikartor-bulgur-hummus",
@@ -406,7 +406,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Kikärtorna mjuknar i kylen. Lägg dem i en egen burk och kör dem 2 min i airfryern innan du äter."],
     forvaring: "3 dagar i kylen. Ha kikärtorna separat.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "tempeh-wok-broccoli",
@@ -437,7 +437,7 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Vill du ha den mer mättande: ät med ris eller nudlar."],
     forvaring: "2 dagar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "tacosallad-sojafars",
@@ -466,7 +466,7 @@ export const VEGAN: Recept[] = [
       "Lägg sallad, tomat och gurka i en skål, toppa med färsblandningen och ringla över tacosås.",
     ],
     forvaring: "Färsblandningen håller 3 dagar i kylen. Ha salladen i en egen låda.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "couscous-kikartor-vattenkokare",
@@ -497,6 +497,6 @@ export const VEGAN: Recept[] = [
     ],
     tips: ["Funkar lika bra kall i matlådan dagen efter."],
     forvaring: "2 dagar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
 ];

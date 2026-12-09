@@ -25,7 +25,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Häll på granolan precis innan du äter så att den håller sig krispig."],
     forvaring: "Ät direkt. Kvarg och bär kan stå ihop i kylen över natten, granolan läggs på sist.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "aggrora-macka",
@@ -52,7 +52,7 @@ export const FRUKOST: Recept[] = [
       "Lägg äggröran på brödet, toppa med tomat och peppar.",
     ],
     forvaring: "Ät direkt.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "havregrynsgrot-apple-kanel",
@@ -80,7 +80,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Ingen spis? Mikra gryn, vatten och salt i en stor skål på full effekt i 2–3 min. Rör efter halva tiden."],
     forvaring: "Ät direkt. Gröten kan värmas i mikron dagen efter med en skvätt vatten.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "overnight-oats-chia-bar",
@@ -107,7 +107,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Gör tre burkar på söndagen, så har du frukost till och med onsdag."],
     forvaring: "3 dagar i kylen med lock.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "smoothie-banan-bar",
@@ -131,7 +131,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Frys mogna bananer i bitar – då blir smoothien ännu kallare och krämigare."],
     forvaring: "Drick direkt, eller inom några timmar från kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "tofurora-spenat-tomat",
@@ -162,7 +162,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Ät med en skiva bröd om du är extra hungrig."],
     forvaring: "2 dagar i kylen. Värm i stekpanna eller mikro.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "keso-knackemacka",
@@ -186,7 +186,7 @@ export const FRUKOST: Recept[] = [
       "Lägg på tomat och gurka och toppa med svartpeppar.",
     ],
     forvaring: "Gör mackorna precis innan du äter så blir knäckebrödet inte mjukt.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kvargpannkakor-havre",
@@ -214,7 +214,7 @@ export const FRUKOST: Recept[] = [
     ],
     tips: ["Mixa smeten med stavmixer om du vill ha slätare pannkakor."],
     forvaring: "2 dagar i kylen. Värm i brödrost eller mikro.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "avokadomacka-vita-bonor",
@@ -240,6 +240,6 @@ export const FRUKOST: Recept[] = [
       "Bred röran på brödet och strö över chiliflakes.",
     ],
     forvaring: "Ät direkt – avokadon blir brun efter en stund.",
-    status: "utkast",
+    status: "godkant",
   },
 ];

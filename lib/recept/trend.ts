@@ -35,7 +35,7 @@ export const TREND: Recept[] = [
     ],
     tips: ["Byt kvargsåsen mot sweet chili eller chilisås om du vill ha det starkare."],
     forvaring: "Färs och sötpotatis håller 3 dagar i kylen. Ha sallad och sås separat i lådan.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "italienska-kottbullar-tomatsas",
@@ -69,7 +69,7 @@ export const TREND: Recept[] = [
     ],
     tips: ["Gör dubbel sats bullar och frys hälften råa på en bricka. De håller 3 månader."],
     forvaring: "3 dagar i kylen eller 3 månader i frysen (utan pasta).",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "proteinbowl-tacofars",
@@ -99,7 +99,7 @@ export const TREND: Recept[] = [
     ],
     tips: ["Vill du ha det billigare: byt hälften av färsen mot fler bönor."],
     forvaring: "Ris och färs håller 3 dagar i kylen. Lägg keso och tomat på när du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "libapizza-protein",
@@ -133,7 +133,7 @@ export const TREND: Recept[] = [
       "Byt kalkonen mot en burk tonfisk eller fryst kycklingkebab.",
     ],
     forvaring: "Bäst direkt. Rester håller 1 dag i kylen, värm i airfryer eller ugn.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kyckling-airfryer-ris",
@@ -164,7 +164,7 @@ export const TREND: Recept[] = [
       "Skär kycklingen i skivor och servera med ris, broccoli och sweet chili.",
     ],
     forvaring: "4 dagar i kylen. Kyckling och ris passar bra i matlådor.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "one-pot-kramig-kycklingpasta",
@@ -196,6 +196,6 @@ export const TREND: Recept[] = [
     ],
     tips: ["För mer protein: byt hälften av grädden mot kvarg när plattan är avstängd."],
     forvaring: "3 dagar i kylen. Häll i en skvätt vatten när du värmer.",
-    status: "utkast",
+    status: "godkant",
   },
 ];

@@ -33,7 +33,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Byt kvargen mot turkisk yoghurt om du vill ha en mildare sås."],
     forvaring: "Bäst samma dag. Lax och potatis håller 2 dagar i kylen, ha såsen separat.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "torskgratang-light",
@@ -67,7 +67,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Gör tre portioner i en större form. Fryst torsk kan läggas i fryst, men ge den 10 min extra i ugnen."],
     forvaring: "3 dagar i kylen. Värm i mikron 2–3 min på medelhög effekt.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "tonfiskpasta-tomat-en-kastrull",
@@ -98,7 +98,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Rör ner en näve fryst spenat i såsen för mer grönt."],
     forvaring: "2 dagar i kylen. Ät kall eller värm i mikron.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "rakwok-risnudlar",
@@ -131,7 +131,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Glutenfritt: byt sojan mot en glutenfri soja, kolla förpackningen."],
     forvaring: "Bäst direkt. Rester håller 1 dag i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "sushibowl-lax",
@@ -170,7 +170,7 @@ export const FISK: Recept[] = [
       "Rå lax ska vara frusen enligt anvisningar för att ätas rå – här steks den, så det behövs inte.",
     ],
     forvaring: "Ris och lax håller 2 dagar i kylen. Skär avokadon först när du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "couscous-tonfisk-vattenkokare",
@@ -203,7 +203,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Tar du med den som matlåda: den är god kall direkt från kylen."],
     forvaring: "2 dagar i kylen i en tät låda.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "torskcurry-kokos",
@@ -239,7 +239,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Byt torsken mot räkor – lägg i dem de sista 2 minuterna."],
     forvaring: "3 dagar i kylen. Värm försiktigt i mikron så att fisken inte blir torr.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kramig-laxpasta-spenat",
@@ -270,7 +270,7 @@ export const FISK: Recept[] = [
     ],
     tips: ["Billigare: byt laxen mot en burk tonfisk som du rör ner på slutet."],
     forvaring: "2 dagar i kylen. Värm med en skvätt vatten.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "krispig-torsk-airfryer-artor",
@@ -306,6 +306,6 @@ export const FISK: Recept[] = [
     ],
     tips: ["Resten av ägget: stek det och ät till frukost, eller panera en dubbel sats fisk."],
     forvaring: "Bäst direkt, panering blir mjuk i kylen. Rester 1 dag, värm i airfryer 180 °C i 4 min.",
-    status: "utkast",
+    status: "godkant",
   },
 ];

@@ -34,7 +34,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Glutenfritt: ät utan bröd eller med glutenfritt bröd."],
     forvaring: "Bäst direkt. Såsen går att göra i förväg och hålla 3 dagar i kylen – värm den och knäck i äggen när du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "halloumi-souvlaki-pita",
@@ -68,7 +68,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Tzatzikin håller 2 dagar i kylen – gör dubbelt och ha till nästa middag."],
     forvaring: "Bäst direkt. Stekt halloumi blir seg i kylen, så stek bara det du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "palak-halloumi",
@@ -106,7 +106,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Byt halloumin mot kikärtor om du vill ha en billigare variant."],
     forvaring: "Såsen håller 4 dagar i kylen och 3 månader i frysen. Stek halloumin färsk om du hinner.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "pad-thai-agg-jordnotter",
@@ -140,7 +140,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Mer protein: lägg i 100 g tofu i tärningar och stek den först."],
     forvaring: "Bäst direkt. Rester håller 1 dag i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "middagsomelett-keso-svamp",
@@ -172,7 +172,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Kort om tid? Skippa potatisen och ät med en skiva bröd."],
     forvaring: "Bäst direkt. Kokt potatis håller 3 dagar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kesopasta-spenat-citron",
@@ -204,7 +204,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Vill du ha en slätare sås: mixa keso och kvarg med stavmixer först."],
     forvaring: "2 dagar i kylen. Värm med en skvätt vatten, såsen tjocknar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "mykoprotein-bolognese",
@@ -238,7 +238,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Gör fyra portioner sås på en gång – den blir godare dagen efter."],
     forvaring: "Såsen håller 3–4 dagar i kylen och 3 månader i frysen. Koka pastan färsk.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "ugnsplat-halloumi-kikartor",
@@ -272,7 +272,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Gör tre portioner på en stor plåt och dela upp i lådor."],
     forvaring: "3 dagar i kylen. Värm i airfryer eller ugn så att halloumin blir krispig igen. Ha såsen separat.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "mykoprotein-tikka-ris",
@@ -307,7 +307,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Starkare: lägg i en hackad chilifrukt med löken."],
     forvaring: "4 dagar i kylen eller 3 månader i frysen (utan ris).",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "mikro-sotpotatis-keso-bonor",
@@ -339,7 +339,7 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Gör två potatisar på en gång – den andra håller 3 dagar i kylen."],
     forvaring: "Mikrad sötpotatis och bönor håller 3 dagar i kylen. Lägg keso och kvarg på när du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "mikro-burrito-agg-bonor",
@@ -371,6 +371,6 @@ export const VEGO: Recept[] = [
     ],
     tips: ["Glutenfritt: använd glutenfria tortillabröd."],
     forvaring: "Bäst direkt. Du kan rulla och frysa burritos utan sallad – mikra frysta 2–3 min.",
-    status: "utkast",
+    status: "godkant",
   },
 ];

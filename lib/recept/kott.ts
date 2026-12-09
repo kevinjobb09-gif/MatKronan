@@ -36,7 +36,7 @@ export const KOTT: Recept[] = [
       "Riv i en zucchini med moroten för mer grönt.",
     ],
     forvaring: "Såsen håller 3–4 dagar i kylen och 3 månader i frysen. Koka pastan färsk eller förvara den separat.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "pannbiff-med-lok",
@@ -68,7 +68,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Byt blandfärsen mot nötfärs om du vill. Pressgurka eller inlagd gurka passar till."],
     forvaring: "2–3 dagar i kylen. Biffarna går att frysa i 3 månader.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kycklinggryta-curry-kokos",
@@ -100,7 +100,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Lägg i en näve babyspenat eller frysta gröna bönor de sista 3 minuterna."],
     forvaring: "4 dagar i kylen. Grytan går att frysa i 3 månader.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "butter-chicken-inspirerad",
@@ -142,7 +142,7 @@ export const KOTT: Recept[] = [
       "Vill du ha det starkare: lägg i en nypa chiliflakes med tomaterna.",
     ],
     forvaring: "4 dagar i kylen. Grytan går att frysa i 3 månader (utan ris).",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "teriyaki-kyckling",
@@ -175,7 +175,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Glutenfritt: byt japansk soja mot en glutenfri soja (kolla förpackningen)."],
     forvaring: "3 dagar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "chili-con-carne",
@@ -209,7 +209,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Börja försiktigt med chilin – den blir starkare ju längre grytan står."],
     forvaring: "4 dagar i kylen och 3 månader i frysen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kycklingfajitas-plat",
@@ -242,7 +242,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Glutenfritt: använd glutenfria tortillabröd.", "Byt gräddfilen mot kvarg för mer protein."],
     forvaring: "Fyllningen håller 3 dagar i kylen. Rulla bröden när du ska äta.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "nudelwok-kyckling",
@@ -274,7 +274,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Hoppa över jordnötterna om du är allergisk eller bor med någon som är det."],
     forvaring: "2 dagar i kylen. Nudlarna blir mjukare efter en dag.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kebabtallrik-couscous",
@@ -305,7 +305,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Glutenfritt: byt couscousen mot ris eller risnudlar. Kolla också kebabens förpackning."],
     forvaring: "Bäst direkt. Couscous och kebab håller 2 dagar i kylen, ha såsen separat.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "risnudelsallad-kycklingfars-mikro",
@@ -338,7 +338,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Mikroeffekten varierar. Kolla alltid att färsen är helt genomstekt innan du äter."],
     forvaring: "2 dagar i kylen. Kan ätas kall som matlåda.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "mikropotatis-kalkon-keso",
@@ -368,7 +368,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Byt kalkonen mot en burk tonfisk eller rester av kyckling."],
     forvaring: "Bäst direkt. Kokt potatis håller 2 dagar i kylen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kycklinglar-plat-potatis",
@@ -402,7 +402,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Lägg på en näve frysta gröna bönor de sista 10 minuterna för mer grönt."],
     forvaring: "4 dagar i kylen. Kycklingen går att frysa i 3 månader.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "baconlindad-kalkon-sotpotatis",
@@ -438,7 +438,7 @@ export const KOTT: Recept[] = [
       "Med en stektermometer är det lätt att träffa rätt – kalkon blir torr om den står för länge.",
     ],
     forvaring: "3 dagar i kylen. Skivad kalkon går att frysa i 2 månader.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "pastagratang-kottfars-broccoli",
@@ -470,7 +470,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Glutenfritt: använd glutenfri pasta."],
     forvaring: "3–4 dagar i kylen. Går att frysa i portionsbitar i 2 månader.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kycklingkottbullar-airfryer-quinoa",
@@ -504,7 +504,7 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Bullarna går att frysa råa på en bricka och köras direkt från frysen (lägg på 4–5 min)."],
     forvaring: "4 dagar i kylen. Ha såsen separat. Bullarna håller 3 månader i frysen.",
-    status: "utkast",
+    status: "godkant",
   },
   {
     id: "kalkonstroganoff-ris",
@@ -537,6 +537,6 @@ export const KOTT: Recept[] = [
     ],
     tips: ["Mjölkfritt: byt grädden mot havregrädde (innehåller dock gluten) eller lätt kokosmjölk."],
     forvaring: "3 dagar i kylen. Går att frysa i 2 månader (utan ris).",
-    status: "utkast",
+    status: "godkant",
   },
 ];
