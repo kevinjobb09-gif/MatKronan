@@ -26,7 +26,7 @@ alter table public.waitlist add column if not exists kost text;
 create table if not exists public.besok (
   id bigint generated always as identity primary key,
   dag date not null default (now() at time zone 'Europe/Stockholm')::date,
-  timme smallint not null default extract(hour from now() at time zone 'Europe/Stockholm')::smallint,
+  timme smallint default extract(hour from now() at time zone 'Europe/Stockholm')::smallint,
   handelse text not null check (handelse in
     ('visning','test_start','exempelvecka','anmalan_test','anmalan_lista','dela')),
   kalla text check (char_length(kalla) <= 40),
