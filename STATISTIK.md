@@ -1,6 +1,6 @@
 # MatKronan – statistik (statistikchattens anteckningar)
 
-Status 7 dec 2026: LIVE på matkronan.se (main = ece1273) och verifierad: Kevin såg raderna med kalla=test i besok. Search Console kopplad (domän), sitemap inskickad, indexering begärd. Veckorapport: supabase/veckorapport.sql, första rapport sön 13 dec.
+Status 9 dec 2026: LIVE (main = bb7f2bc): räknaren, anmälan i testet, dela-knappen och anonym allergiräkning. OBS: från 9 dec betyder `exempelvecka` "nådde resultatet i nya testet (steg 9)", före 9 dec "valde matval". Jämför inte veckorna rakt av. Veckorapport: supabase/veckorapport.sql.
 
 ## Mätning (egen räknare i Supabase)
 - Ingen cookie, ingen localStorage/sessionStorage, ingen IP sparas, inget id per person.
@@ -40,7 +40,7 @@ Små bokstäver, inga mellanslag. Samma länk varje gång i samma kanal.
 `utm_campaign` = videons/storyns namn, t.ex. `video-a`, `vegan-2000`.
 Biolänken kan bara vara en, så per video går bara att mäta i stories, DM och kommentarsvar.
 
-## Allergier (beslut 9 dec, byggs med receptplanens steg 1 eller 5)
+## Allergier (live 9 dec, byggt av huvudchatten, granskat av statistikchatten)
 - Händelse `allergi` + ny kolumn `varde` i `besok`. Check-lista = receptbankens id:n
   (EU:s 14 + laktos): gluten, kraftdjur, agg, fisk, jordnotter, soja, mjolk, notter,
   selleri, senap, sesam, sulfiter, lupin, blotdjur, laktos.
