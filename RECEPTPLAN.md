@@ -55,5 +55,20 @@ Inget publiceras på main utan "ja, publicera".
 - Kräver riktiga priser med källa och datum. I testet visas bara förslag med
   samma roll + "Pris visas när MatKronan öppnar".
 
-## Öppna frågor till Kevin
-Se huvudchatten (8 dec 2026).
+## Kevins beslut (9 dec 2026)
+1. Matlådor: en rätt får räcka till 1–4 måltider (4 rätter x 4 = 16 ≥ 14).
+2. Frukost räknas inte som en av de 1–7 rätterna; egen enkel frukostlista.
+3. Allergier sparas ALDRIG per person. De filtrerar recept i testet och räknas
+   anonymt i besöksräknaren (t.ex. händelse "allergi_gluten"), utan koppling
+   till mejl eller person. Spara per person tidigast med UF-företag + policy.
+4. Bilder: "Bild kommer" tills Kevins egna foton finns. Ingen AI-bild nu.
+5. Kevin hinner inte provlaga. Recepten visas med etiketten
+   "Receptet är inte provlagat än" tills de är provlagade. Kevin läser igenom
+   via förhandsvisningen innan publicering.
+6. Trendrätter: bara Kevins 6 (inte den extra listan).
+7. "Billigast möjligt" ska INTE bygga på råvarutyp. Valet visas inte förrän
+   riktiga priser finns (fas B).
+8. Proteinmaxxare: minst 7 g protein per 100 kcal (≈ 28 % av energin från
+   protein, strängare än EU:s 20 %-gräns för "proteinrik"). Recept under
+   gränsen märks inte och väljs inte för proteinmaxxare.
+9. Trendigt: lite = 1 av 4 rätter, mycket = hälften (avrundat uppåt).
