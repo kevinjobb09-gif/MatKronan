@@ -62,3 +62,6 @@ alter table public.besok add constraint besok_varde_check check (
    and kalla is null and medium is null and kampanj is null and hanvisning is null
    and enhet is null and timme is null)
   or (handelse <> 'allergi' and varde is null));
+
+-- 10 dec 2026: nyhetsbrevet (eget, frivilligt samtycke). Tidpunkten då man sa ja.
+alter table public.waitlist add column if not exists nyhetsbrev_at timestamptz;

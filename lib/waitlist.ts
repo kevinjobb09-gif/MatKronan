@@ -19,10 +19,12 @@ export type WaitlistRad = {
   viktigast?: string[] | null;
   stil?: string[] | null;
   antal_ratter?: number | null;
+  /** Tidpunkt för samtycke till nyhetsbrevet (eget samtycke, frivilligt). */
+  nyhetsbrev_at?: string | null;
 };
 
 /** Fält som kom till efter start. Saknas kolumnen i Supabase sparas raden utan dem. */
-export const NYA_FALT = ["kost", "ata", "viktigast", "stil", "antal_ratter"] as const;
+export const NYA_FALT = ["kost", "ata", "viktigast", "stil", "antal_ratter", "nyhetsbrev_at"] as const;
 
 function lista(v: unknown, tillatna: readonly string[]): string[] | null {
   if (!Array.isArray(v)) return null;
@@ -74,5 +76,6 @@ export function kontrollera(body: unknown): Resultat {
   if (viktigast) rad.viktigast = viktigast;
   if (stil) rad.stil = stil;
   if (antal_ratter) rad.antal_ratter = antal_ratter;
+  if (b.nyhetsbrev === true) rad.nyhetsbrev_at = new Date().toISOString();
   return { ok: true, rad };
 }

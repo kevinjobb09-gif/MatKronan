@@ -49,6 +49,7 @@ function useAnmalan(plats: "test" | "lista") {
             : {}),
           manadsbudget: budgetAndrad ? budget : null,
           samtycke: f.get("samtycke") === "on",
+          nyhetsbrev: f.get("nyhetsbrev") === "on",
           webbplats: f.get("webbplats") || "",
         }),
       });
@@ -81,6 +82,19 @@ function Samtycke() {
   );
 }
 
+/** Eget, frivilligt samtycke till nyhetsbrevet (inte ikryssat från början). */
+function Nyhetsbrev() {
+  return (
+    <label className="samtycke">
+      <input type="checkbox" name="nyhetsbrev" />
+      <span>
+        Ja, skicka MatKronans nyhetsbrev med spartips (valfritt, avsluta när du vill). Om MatKronan får en
+        betalversion får prenumeranter 10 % rabatt på första betalda månaden.
+      </span>
+    </label>
+  );
+}
+
 function Fallor() {
   // Dolt fält för att stoppa spambottar
   return <input type="text" name="webbplats" tabIndex={-1} autoComplete="off" className="dold" aria-hidden="true" />;
@@ -107,7 +121,7 @@ export function Tack() {
   return (
     <div className="tack" role="status">
       <strong>Tack! Du står på listan.</strong>
-      <p>Vi mejlar dig när MatKronan öppnar. Inget annat.</p>
+      <p>Vi mejlar dig när MatKronan öppnar, och skickar nyhetsbrevet bara om du kryssade i det.</p>
       <p>Känner du någon som ska flytta hemifrån eller bor själv?</p>
       <button type="button" className="knapp" onClick={dela}>
         Tipsa en kompis
@@ -136,6 +150,7 @@ export function SnabbAnmalan() {
       </label>
       <Fallor />
       <Samtycke />
+      <Nyhetsbrev />
       <button type="submit" className="knapp" disabled={status === "skickar"}>
         {status === "skickar" ? "Skickar…" : "Skriv upp mig"}
       </button>
@@ -188,6 +203,7 @@ export default function Vantelista() {
 
       <Fallor />
       <Samtycke />
+      <Nyhetsbrev />
 
       <button type="submit" className="knapp" disabled={status === "skickar"}>
         {status === "skickar" ? "Skickar…" : "Skriv upp mig"}
