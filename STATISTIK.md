@@ -49,3 +49,10 @@ Biolänken kan bara vara en, så per video går bara att mäta i stories, DM och
 - Rapporten visar en allergen först vid minst 5 under perioden, annars "färre än 5".
 - Anropas från components/steg/Allergier.tsx via `rakna('allergi', varde)`.
   Integritetssidan får en mening om det.
+
+## Flera sidor (huvudchattens fa8ecc6, inte publicerat 10 dec)
+- `visning` räknas en gång per hel sidladdning (Matning i layout), inte per flik man klickar på.
+  Det motsvarar ungefär ett besök.
+- `exempelvecka` = når /vecka från testet.
+- Förslag som väntar på Kevin: kolumnen `sida` (landningssida, bara sökvägen) på `visning`,
+  så att vi ser vilka recept- och guidesidor Google skickar folk till.

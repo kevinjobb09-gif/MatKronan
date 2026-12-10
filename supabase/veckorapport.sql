@@ -25,3 +25,7 @@ order by 1 desc, besok desc;
 --        case when count(*) >= 5 then count(*) end as antal
 -- from public.besok where handelse = 'allergi' and dag >= current_date - 28
 -- group by varde order by 2 desc nulls last;
+
+-- Nyhetsbrev (när kolumnen nyhetsbrev_at finns): antal per vecka, inga mejladresser.
+-- select date_trunc('week', nyhetsbrev_at)::date as vecka, count(*) as nya_nyhetsbrev
+-- from public.waitlist where nyhetsbrev_at is not null group by 1 order by 1 desc;
