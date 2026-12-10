@@ -27,3 +27,10 @@ test("utan nya val skickas inga nya fält", () => {
   assert.ok(r.ok);
   if (r.ok) assert.deepEqual(Object.keys(r.rad).sort(), ["email", "kedja", "kost", "manadsbudget", "profil"]);
 });
+
+test("nyhetsbrev bara med eget ja", () => {
+  const ja = kontrollera({ email: "c@exempel.se", samtycke: true, nyhetsbrev: true });
+  const nej = kontrollera({ email: "d@exempel.se", samtycke: true, nyhetsbrev: "on" });
+  assert.ok(ja.ok && typeof ja.rad.nyhetsbrev_at === "string");
+  assert.ok(nej.ok && !("nyhetsbrev_at" in nej.rad));
+});

@@ -19,12 +19,14 @@ export default function Integritet() {
         dem, vilken butik du handlar mest i, om du är student eller bor själv, hur du vill äta
         (t.ex. vegan), vad som är viktigast för dig (t.ex. mycket protein), vilken sorts recept
         du gillar, hur många rätter du vill laga i veckan och din ungefärliga matbudget. Vi sparar
-        också när du gav ditt samtycke. Allergier sparas aldrig på väntelistan.
+        också när du gav ditt samtycke. Allergier sparas aldrig på väntelistan. Kryssar du i
+        nyhetsbrevet sparar vi när du sa ja till det (ett eget, frivilligt samtycke).
       </p>
 
       <h2>Varför</h2>
       <p>
-        Mejladressen använder vi bara för att berätta när MatKronan öppnar. De andra svaren
+        Mejladressen använder vi för att berätta när MatKronan öppnar och, bara om du kryssat i
+        det, för att skicka nyhetsbrevet med spartips. Varje nyhetsbrev har en länk där du avslutar det. De andra svaren
         använder vi för att förstå vad användarna behöver. Vi skickar ingen reklam för
         andra företag och säljer aldrig dina uppgifter.
       </p>
@@ -56,10 +58,18 @@ export default function Integritet() {
         berättigade intresse av att förstå hur sidan används (artikel 6.1 f i GDPR).
       </p>
 
+      <h2>Det som sparas i din mobil</h2>
+      <p>
+        Din vecka, dina val i testet (även allergier och det du skriver under &quot;Annat&quot;) och
+        det du bockat av i inköpslistan sparas bara i din egen webbläsare (localStorage), så att de
+        finns kvar när du kommer tillbaka. Det skickas inte till oss och vi kan inte se det. Du raderar
+        det med &quot;Rensa sparade val&quot; längst ner på startsidan eller genom att rensa
+        webbplatsdata i webbläsaren. Det är inga cookies och inget som används för reklam.
+      </p>
+
       <h2>Allergier i testet</h2>
       <p>
-        Allergier är känsliga uppgifter (hälsodata), så vi sparar dem aldrig om dig. Valen i
-        testet stannar i din webbläsare och försvinner när du stänger sidan. När du går vidare från
+        Allergier är känsliga uppgifter (hälsodata), så vi sparar dem aldrig om dig hos oss. När du går vidare från
         allergisteget räknar vi bara anonymt att någon valt en viss allergi (t.ex. gluten), med
         datum men utan tid, källa, enhet eller något annat som kan kopplas till dig eller till
         väntelistan. Vi tittar bara på en allergi när minst fem personer har valt den, så att vi

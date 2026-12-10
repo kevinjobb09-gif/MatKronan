@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { STILAR, UTRUSTNING } from "@/lib/recept/typer";
 import { ATA, DAGAR, VIKTIGAST, sokUndvik } from "@/lib/vecka";
 import { ALLERGENER, VARA, VAROR, type Allergen } from "@/lib/varor";
@@ -8,7 +9,6 @@ import { KEDJOR } from "@/lib/waitlist";
 import { rakna } from "./Matning";
 import { useVal } from "./Val";
 import Valkort from "./Valkort";
-import Veckoresultat from "./Veckoresultat";
 
 const kr = (n: number) => `${n.toLocaleString("sv-SE")} kr`;
 
@@ -36,37 +36,30 @@ function vaxla<T extends string>(lista: readonly T[], v: T): T[] {
 }
 
 export default function Testa() {
-  const { budget, setBudget, plan, setPlan, kedja, setKedja } = useVal();
-  const [steg, setSteg] = useState(0); // 0–8 = frågorna, 9 = resultatet
-  // Allergier stannar här i webbläsaren. De sparas aldrig och skickas aldrig med anmälan.
-  const [allergier, setAllergier] = useState<Allergen[]>([]);
-  const topp = useRef<HTMLDivElement>(null);
+  const { budget, setBudget, plan, setPlan, kedja, setKedja, allergier, setAllergier: setAllergierCtx, setKlar } = useVal();
+  const router = useRouter();
+  const [steg, setSteg] = useState(0); // 0–8 = frågorna
+  // Allergier sparas bara i den här mobilen och skickas aldrig med anmälan.
+  const setAllergier = (f: (l: Allergen[]) => Allergen[]) => setAllergierCtx(f(allergier));
   // Det man skriver under "Annat" stannar i rutan och sparas aldrig.
   const [sok, setSok] = useState("");
   const traffar = sokUndvik(sok, VAROR);
 
   function ga(n: number) {
     if (steg === 3 && n > steg) for (const a of allergier) rakna("allergi", a); // anonymt, se lib/besok.ts
-    if (n === 9) rakna("exempelvecka");
+    if (n >= 9) {
+      rakna("exempelvecka"); // = kom till resultatet
+      setKlar(true);
+      router.push("/vecka");
+      return;
+    }
     setSteg(n);
-    // Håll frågan i bild på mobilen.
-    requestAnimationFrame(() => {
-      const el = topp.current;
-      if (el && el.getBoundingClientRect().top < 0) el.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
   const start = () => rakna("test_start");
 
-  if (steg === 9) {
-    return (
-      <div className="testa" ref={topp}>
-        <Veckoresultat allergier={allergier} onAndra={() => ga(0)} />
-      </div>
-    );
-  }
-
   return (
-    <div className="testa" ref={topp}>
+    <div className="testa">
       <div className="steg-kort guide">
         <div className="steg-topp">
           <span className="steg-nr">Steg {steg + 1} av 9</span>
