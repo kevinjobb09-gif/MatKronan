@@ -53,7 +53,8 @@ export default function Integritet() {
         Vi räknar hur många som besöker sidan och använder testet, utan cookies och utan att
         spara något i din webbläsare. Vi sparar inte din IP-adress och inget som kan kopplas till
         dig: bara vilken händelse det var (t.ex. sidvisning eller anmälan), varifrån länken kom
-        (t.ex. TikTok), domännamnet på sidan du kom från, om du använder mobil eller dator, och
+        (t.ex. TikTok), domännamnet på sidan du kom från, vilken av våra sidor du kom in på (t.ex.
+        ett recept), om du använder mobil eller dator, och
         datum och timme. Statistiken kopplas aldrig ihop med väntelistan. Laglig grund: vårt
         berättigade intresse av att förstå hur sidan används (artikel 6.1 f i GDPR).
       </p>

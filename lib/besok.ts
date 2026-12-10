@@ -24,6 +24,8 @@ export type BesokRad = {
   kampanj: string | null;
   hanvisning: string | null;
   enhet: "mobil" | "dator" | null;
+  /** Bara för "visning": sidan man landade på (bara sökvägen, t.ex. /recept/x). */
+  sida: string | null;
   /** Bara för "allergi": vilken allergen. */
   varde?: string;
   /** Sätts till null för "allergi" så att inte ens timmen sparas. */
@@ -37,6 +39,13 @@ export function rensaTagg(v: unknown): string | null {
   if (typeof v !== "string") return null;
   const s = v.trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40);
   return s || null;
+}
+
+/** Landningssidan: bara sökvägen, utan ?frågor och #, små bokstäver, max 100 tecken. */
+export function rensaSida(v: unknown): string | null {
+  if (typeof v !== "string" || !v.startsWith("/")) return null;
+  const s = v.split(/[?#]/)[0].toLowerCase().replace(/[^a-z0-9/_-]/g, "").replace(/\/{2,}/g, "/").slice(0, 100);
+  return s || "/";
 }
 
 /** Bara domännamnet från hänvisande sida, utan www. Vår egen sajt blir null. */
@@ -71,7 +80,7 @@ export function kontrolleraBesok(body: unknown, userAgent: string | null): Besok
     // Allergier är hälsodata. Raden får inte gå att koppla till något annat:
     // ingen källa, ingen hänvisning, ingen enhet, ingen timme – bara dag + allergen.
     if (typeof b.v !== "string" || !ALLERGI_VARDEN.includes(b.v)) return null;
-    return { handelse: "allergi", varde: b.v, kalla: null, medium: null, kampanj: null, hanvisning: null, enhet: null, timme: null };
+    return { handelse: "allergi", varde: b.v, kalla: null, medium: null, kampanj: null, hanvisning: null, enhet: null, sida: null, timme: null };
   }
   return {
     handelse: b.h as Handelse,
@@ -80,5 +89,6 @@ export function kontrolleraBesok(body: unknown, userAgent: string | null): Besok
     kampanj: rensaTagg(b.c),
     hanvisning: rensaHanvisning(b.r),
     enhet: enhet(userAgent),
+    sida: b.h === "visning" ? rensaSida(b.s) : null,
   };
 }

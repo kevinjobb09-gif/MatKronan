@@ -29,3 +29,10 @@ order by 1 desc, besok desc;
 -- Nyhetsbrev (när kolumnen nyhetsbrev_at finns): antal per vecka, inga mejladresser.
 -- select date_trunc('week', nyhetsbrev_at)::date as vecka, count(*) as nya_nyhetsbrev
 -- from public.waitlist where nyhetsbrev_at is not null group by 1 order by 1 desc;
+
+-- Landningssidor, senaste 4 veckorna: var besökarna kommer in, per källa.
+-- select coalesce(sida, '(okänd)') as landningssida,
+--        coalesce(kalla, case when hanvisning is null then 'direkt/okänd' else 'via ' || hanvisning end) as kalla,
+--        count(*) as besok
+-- from public.besok where handelse = 'visning' and dag >= current_date - 28
+-- group by 1, 2 order by 3 desc limit 30;

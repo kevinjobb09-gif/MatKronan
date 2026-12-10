@@ -65,3 +65,10 @@ alter table public.besok add constraint besok_varde_check check (
 
 -- 10 dec 2026: nyhetsbrevet (eget, frivilligt samtycke). Tidpunkten då man sa ja.
 alter table public.waitlist add column if not exists nyhetsbrev_at timestamptz;
+
+-- 10 dec 2026 (statistikchatten): landningssidan. Bara sökvägen (t.ex. /recept/x),
+-- utan frågor, och bara på 'visning'. Allergirader har alltid sida = null.
+alter table public.besok add column if not exists sida text;
+alter table public.besok drop constraint if exists besok_sida_check;
+alter table public.besok add constraint besok_sida_check check (
+  sida is null or (handelse = 'visning' and char_length(sida) <= 100 and sida like '/%'));

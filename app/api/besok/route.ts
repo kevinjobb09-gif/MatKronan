@@ -49,7 +49,12 @@ export async function POST(req: Request) {
 
   const db = supabaseServer();
   if (!db) return tomt();
-  const { error } = await db.from("besok").insert(rad);
+  let { error } = await db.from("besok").insert(rad);
+  // PGRST204 = kolumnen finns inte (t.ex. "sida" innan SQL:en körts). Spara utan den.
+  if (error?.code === "PGRST204") {
+    const { sida: _sida, ...utanSida } = rad;
+    ({ error } = await db.from("besok").insert(utanSida));
+  }
   if (error) console.error("besok insert:", error.code, error.message);
   return tomt();
 }

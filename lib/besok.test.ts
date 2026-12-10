@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { arBot, kontrolleraBesok, rensaHanvisning, rensaTagg } from "./besok.ts";
+import { arBot, kontrolleraBesok, rensaHanvisning, rensaSida, rensaTagg } from "./besok.ts";
 
 const MOBIL = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Mobile/15E148";
 const DATOR = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/140.0";
@@ -38,6 +38,7 @@ test("besök kontrolleras", () => {
     kampanj: null,
     hanvisning: null,
     enhet: "mobil",
+    sida: null,
   });
   assert.equal(kontrolleraBesok({ h: "anmalan_test" }, DATOR)?.enhet, "dator");
   assert.equal(kontrolleraBesok({ h: "hack" }, DATOR), null);
@@ -53,8 +54,19 @@ test("allergi sparas bara som dag + allergen", () => {
     kampanj: null,
     hanvisning: null,
     enhet: null,
+    sida: null,
     timme: null,
   });
   assert.equal(kontrolleraBesok({ h: "allergi", v: "nagot-annat" }, MOBIL), null);
   assert.equal(kontrolleraBesok({ h: "allergi" }, MOBIL), null);
+});
+
+test("landningssidan: bara sökvägen och bara för visning", () => {
+  assert.equal(rensaSida("/recept/pasta-tonfisk?utm_source=x#topp"), "/recept/pasta-tonfisk");
+  assert.equal(rensaSida("/Recept//Kyckling"), "/recept/kyckling");
+  assert.equal(rensaSida("https://ond.example/"), null);
+  assert.equal(rensaSida("/" + "a".repeat(200))?.length, 100);
+  assert.equal(kontrolleraBesok({ h: "visning", s: "/recept/x" }, MOBIL)?.sida, "/recept/x");
+  assert.equal(kontrolleraBesok({ h: "anmalan_test", s: "/recept/x" }, MOBIL)?.sida, null);
+  assert.equal(kontrolleraBesok({ h: "allergi", v: "gluten", s: "/recept/x" }, MOBIL)?.sida, null);
 });

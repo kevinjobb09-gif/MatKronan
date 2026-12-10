@@ -27,7 +27,13 @@ export function rakna(h: Handelse, varde?: string) {
   if (typeof window === "undefined" || skickade.has(nyckel)) return;
   skickade.add(nyckel);
   try {
-    const data = JSON.stringify(h === "allergi" ? { h, v: varde } : { h, ...las() });
+    const data = JSON.stringify(
+      h === "allergi"
+        ? { h, v: varde }
+        : h === "visning"
+          ? { h, ...las(), s: window.location.pathname } // landningssidan
+          : { h, ...las() },
+    );
     const blob = new Blob([data], { type: "application/json" });
     if (!navigator.sendBeacon?.("/api/besok", blob)) {
       fetch("/api/besok", { method: "POST", body: data, headers: { "Content-Type": "application/json" }, keepalive: true }).catch(() => {});
