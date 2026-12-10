@@ -26,7 +26,7 @@ export default function Integritet() {
       <h2>Varför</h2>
       <p>
         Mejladressen använder vi för att berätta när MatKronan öppnar och, bara om du kryssat i
-        det, för att skicka nyhetsbrevet med spartips. Varje nyhetsbrev har en länk där du avslutar det. De andra svaren
+        det, för att skicka nyhetsbrevet med spartips. Samtycket till nyhetsbrevet är separat från väntelistan: du kan ta tillbaka det när som helst, via länken i varje nyhetsbrev eller genom att mejla oss, och står ändå kvar på väntelistan. De andra svaren
         använder vi för att förstå vad användarna behöver. Vi skickar ingen reklam för
         andra företag och säljer aldrig dina uppgifter.
       </p>
